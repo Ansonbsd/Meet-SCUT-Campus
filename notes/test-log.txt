@@ -1,0 +1,34 @@
+llama_context: n_ctx_seq (1024) < n_ctx_train (40960) -- the full capacity of the model will not be utilized
+test_all_catalog_routes (test_brain.BrainTests.test_all_catalog_routes) ... ok
+test_generate_and_follow (test_brain.BrainTests.test_generate_and_follow) ... ok
+test_live_demo_turns (test_brain.BrainTests.test_live_demo_turns) ... ok
+test_models_loaded_in_bundled_runtime (test_brain.BrainTests.test_models_loaded_in_bundled_runtime) ... ok
+test_offline_fallback (test_brain.BrainTests.test_offline_fallback) ... ok
+test_rejection_guard (test_brain.BrainTests.test_rejection_guard) ... ok
+test_revisit_and_replay (test_brain.BrainTests.test_revisit_and_replay) ... ok
+test_semantic_query (test_brain.BrainTests.test_semantic_query) ... ok
+test_unsupported (test_brain.BrainTests.test_unsupported) ... ok
+test_cards_are_linked_and_sourced (test_guide.GuideTests.test_cards_are_linked_and_sourced) ... ok
+test_cards_are_not_mutable_shared_state (test_guide.GuideTests.test_cards_are_not_mutable_shared_state) ... ok
+test_context (test_guide.GuideTests.test_context) ... ok
+test_passage_retrieval (test_guide.GuideTests.test_passage_retrieval) ... ok
+test_spoken_and_typed_variants (test_guide.GuideTests.test_spoken_and_typed_variants) ... ok
+test_unsupported_and_out_of_scope (test_guide.GuideTests.test_unsupported_and_out_of_scope) ... ok
+test_actor_blob (test_release.Release.test_actor_blob) ... ok
+test_animation (test_release.Release.test_animation) ... ok
+test_voice_matches_text (test_release.Release.test_voice_matches_text) ... ok
+test_voice_transport (test_release.Release.test_voice_transport) ... ok
+test_without_model (test_release.Release.test_without_model) ... ok
+test_audio_guards (test_speech.SpeechTest.test_audio_guards) ... ok
+test_campus_terms (test_speech.SpeechTest.test_campus_terms) ... ok
+test_mandarin_round_trip (test_speech.SpeechTest.test_mandarin_round_trip) ... ok
+test_all_cached (test_voice_v2.ArticulationTest.test_all_cached) ... ok
+test_dynamic_articulation (test_voice_v2.ArticulationTest.test_dynamic_articulation) ... ok
+test_silence (test_voice_v2.ArticulationTest.test_silence) ... ok
+test_tones (test_voice_v2.ArticulationTest.test_tones) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 14.056s
+
+OK
+54 cached answers, 556.069 s, 5707 phone and pause spans, 27834 poses, 156 bilabial closures

@@ -1,0 +1,690 @@
+{
+  "sources": {
+    "profile": {
+      "title": "华南理工大学 · 学校简介",
+      "url": "https://www.scut.edu.cn/new/9015/list.htm"
+    },
+    "charter": {
+      "title": "华南理工大学 · 学校章程",
+      "url": "https://www.scut.edu.cn/new/9018/list.htm"
+    },
+    "logo": {
+      "title": "华南理工大学 · 校徽解读",
+      "url": "https://www.scut.edu.cn/new/2022/1116/c316a49741/page.htm"
+    },
+    "motto": {
+      "title": "华南理工大学 · 校训解读",
+      "url": "https://www.scut.edu.cn/new/2019/0617/c316a49739/page.htm"
+    },
+    "stairs": {
+      "title": "档案馆 · 百步梯",
+      "url": "https://www2.scut.edu.cn/archives/2012/1218/c1629a26380/page.htm"
+    },
+    "walk": {
+      "title": "华工新闻网 · 新同学，你不能不知道的地方",
+      "url": "https://news.scut.edu.cn/2014/1111/c59a33417/page.htm"
+    },
+    "lib": {
+      "title": "华工图书馆 · 本馆概况",
+      "url": "https://www.lib.scut.edu.cn/bggk_40990/list.htm"
+    },
+    "town": {
+      "title": "大学城校区 · 校区介绍",
+      "url": "https://www2.scut.edu.cn/scutnxq/8511/list.htm"
+    },
+    "gzic": {
+      "title": "广州国际校区 · 校区简介",
+      "url": "https://www2.scut.edu.cn/gzic/2018/1114/c30290a442056/page.psp"
+    },
+    "open": {
+      "title": "华工新闻网 · 国际校区开放日",
+      "url": "https://news.scut.edu.cn/2024/0506/c44a48950/page.htm"
+    },
+    "smart": {
+      "title": "吴贤铭智能工程学院 · 学院简介",
+      "url": "https://www2.scut.edu.cn/wusie/xyjj/list.htm"
+    },
+    "college": {
+      "title": "铭诚书院 · 院长寄语",
+      "url": "https://www2.scut.edu.cn/mcsy/xygk/list.psp"
+    },
+    "commute": {
+      "title": "广州国际校区 · 交通出行",
+      "url": "https://www2.scut.edu.cn/gzic/2021/1025/c30320a448333/page.psp"
+    },
+    "visit": {
+      "title": "国际教育学院 · 预约进校",
+      "url": "https://www2.scut.edu.cn/sie_cn/yyjx/list.htm"
+    },
+    "metro": {
+      "title": "国际教育学院 · 交通信息",
+      "url": "https://www2.scut.edu.cn/sie_cn/5022/list.htm"
+    },
+    "clubs": {
+      "title": "华工新闻网 · 社团招新与科技社团风采展",
+      "url": "https://news.scut.edu.cn/2025/1107/c160a58566/page.htm"
+    },
+    "food": {
+      "title": "国际教育学院 · 校园餐饮",
+      "url": "https://sie.scut.edu.cn/2021/0608/c29524a432354/page.htm"
+    },
+    "apply": {
+      "title": "信息公开网 · 2026 年本科招生章程",
+      "url": "https://xxgk.scut.edu.cn/2026/0528/c132a48854/page.htm"
+    },
+    "museum": {
+      "title": "档案馆 · 场馆与联系方式",
+      "url": "https://www2.scut.edu.cn/archives/1581/list.htm"
+    },
+    "help": {
+      "title": "学生工作处 · 华小鲤 AI 智能体服务",
+      "url": "https://www2.scut.edu.cn/student/Aiagent/"
+    },
+    "agent": {
+      "title": "小华 · 导览对话",
+      "url": ""
+    }
+  },
+  "intro": [
+    {
+      "id": "hello",
+      "question": "你好",
+      "text": "你好呀，我是华工的虚拟导游小华。想听百步梯的故事，还是去三个校区逛逛？",
+      "source": "agent",
+      "next": [
+        "intro",
+        "stairs",
+        "campuses"
+      ]
+    },
+    {
+      "id": "intro",
+      "question": "介绍一下华工",
+      "text": "欢迎来到广州！华南理工大学是教育部直属的全国重点大学，以工科见长，也有理学、医学和人文社科。咱们可以从五山校区的老建筑开始逛。",
+      "source": "profile",
+      "next": [
+        "campuses",
+        "history",
+        "wushan"
+      ]
+    },
+    {
+      "id": "campuses",
+      "question": "华工有哪几个校区？",
+      "text": "华工有三个校区。五山在天河区，大学城和广州国际校区都在番禺区。想看老建筑、江边的图书馆，还是新工科校园？",
+      "source": "charter",
+      "next": [
+        "wushan",
+        "town",
+        "international"
+      ]
+    },
+    {
+      "id": "compare",
+      "question": "三个校区有什么区别？",
+      "text": "看三座图书馆就很有意思。五山把新老馆连在一起，大学城的图书馆像向珠江张开双臂，广州国际校区的图书馆则像一顶博士帽。",
+      "source": "lib",
+      "next": [
+        "w_library",
+        "t_library",
+        "i_library"
+      ]
+    },
+    {
+      "id": "history",
+      "question": "华工是哪年创办的？",
+      "text": "这里有两个关键年份。办学源头可以追溯到一九一八年的广东省立第一甲种工业学校。一九五二年，华南工学院正式组建，成为新中国四大工学院之一。",
+      "source": "profile",
+      "next": [
+        "rename",
+        "emblem",
+        "anniversary"
+      ]
+    },
+    {
+      "id": "rename",
+      "question": "华工以前叫什么？",
+      "text": "学校原名华南工学院。一九五二年组建时，汇集了中山大学工学院等多所院校的工科力量。一九八八年一月，学校更名为华南理工大学。",
+      "source": "charter",
+      "next": [
+        "history",
+        "motto",
+        "emblem"
+      ]
+    },
+    {
+      "id": "anniversary",
+      "question": "校庆是哪一天？",
+      "text": "华工的校庆日是每年十一月十七日。一九五二年的这一天，华南工学院举行了首届开学典礼。",
+      "source": "charter",
+      "next": [
+        "emblem",
+        "history",
+        "song"
+      ]
+    },
+    {
+      "id": "motto",
+      "question": "华工校训是什么？",
+      "text": "华工的校训是“博学慎思，明辨笃行”，源自《礼记·中庸》。我喜欢把它理解成，广泛学习，认真思考，辨清道理，再用行动去验证。",
+      "source": "motto",
+      "next": [
+        "stone",
+        "spirit",
+        "song"
+      ]
+    },
+    {
+      "id": "spirit",
+      "question": "华工的大学精神是什么？",
+      "text": "华工的大学精神是“厚德尚学，自强不息，务实创新，追求卓越”。如果想用一个校园地标来记住它，我会选一步步攀登的百步梯。",
+      "source": "charter",
+      "next": [
+        "stairs",
+        "motto",
+        "emblem"
+      ]
+    },
+    {
+      "id": "song",
+      "question": "华工的校歌叫什么？",
+      "text": "校歌的名字是《华南理工大学之歌》。校歌、校训和校徽一起写进了学校章程。你想听听校徽上那个年份的故事吗？",
+      "source": "charter",
+      "next": [
+        "emblem",
+        "motto",
+        "anniversary"
+      ]
+    },
+    {
+      "id": "emblem",
+      "question": "校徽上为什么是1918？",
+      "text": "你看，华工校徽上有木棉花和牌坊。旧版的一九三四年对应五山校区启用。二〇二二年，第三版校徽把年份改为一九一八年，纪念学校最早的办学源头。",
+      "source": "logo",
+      "next": [
+        "history",
+        "stone",
+        "wushan"
+      ]
+    },
+    {
+      "id": "degree",
+      "question": "华工是985还是211？",
+      "text": "两个都是。华工在一九九五年进入二一一工程，二〇〇一年进入九八五工程，二〇一七年又入选国家双一流建设高校。",
+      "source": "charter",
+      "next": [
+        "subjects",
+        "history",
+        "international"
+      ]
+    },
+    {
+      "id": "subjects",
+      "question": "华工有哪些学科？",
+      "text": "华工的特色是工科，理学、工学和医学之间也有不少交叉。想换个方向，还能了解管理学、经济学、文学和法学。你对哪个校区感兴趣？",
+      "source": "charter",
+      "next": [
+        "t_subjects",
+        "i_subjects",
+        "apply"
+      ]
+    },
+    {
+      "id": "route",
+      "question": "第一次来怎么逛？",
+      "text": "第一次来，我推荐五山校区。可以先在一号楼前和中山像合影，再去百步梯数数台阶，最后到湖边坐一会儿。出发前记得查好入校安排。",
+      "source": "walk",
+      "next": [
+        "statue",
+        "stairs",
+        "visit"
+      ]
+    },
+    {
+      "id": "visit",
+      "question": "校外人员怎么预约？",
+      "text": "个人游客可以在微信搜“华园出行通”，找到社会公众参观预约，选择校区和日期。每位游客都要预约，请以小程序最新的开放安排为准。",
+      "source": "visit",
+      "next": [
+        "access",
+        "route",
+        "campuses"
+      ]
+    },
+    {
+      "id": "access",
+      "question": "游客能进图书馆吗？",
+      "text": "按学校公布的参观指引，游客可以逛公共道路、景点和指定餐厅。图书馆、宿舍和教学科研区域不对普通游客开放，请留意当天的参观范围。",
+      "source": "visit",
+      "next": [
+        "visit",
+        "route",
+        "compare"
+      ]
+    },
+    {
+      "id": "clubs",
+      "question": "华工有什么社团？",
+      "text": "喜欢动手的话，可以看看机器人协会的机甲杯。喜欢传统文化，也可以关注汉服社。华工的社团招新现场，甚至出现过机器狗和街舞同学斗舞的场面！",
+      "source": "clubs",
+      "next": [
+        "life",
+        "robot",
+        "sports"
+      ]
+    },
+    {
+      "id": "life",
+      "question": "华工的校园生活怎么样？",
+      "text": "在华工，课余时间有不少玩法。天文协会会办科普活动，机器人协会会组织比赛，汉服社还在招新时带大家做过漆扇。你更喜欢运动，还是逛校园？",
+      "source": "clubs",
+      "next": [
+        "sports",
+        "route",
+        "food"
+      ]
+    },
+    {
+      "id": "apply",
+      "question": "本科招生信息去哪看？",
+      "text": "本科报考可以关注“华南理工大学招生办”微信公众号和学校本科招生网。录取分数和招生计划会随年份、地区和专业而变，我这里没有实时数据。",
+      "source": "apply",
+      "next": [
+        "subjects",
+        "degree",
+        "campuses"
+      ]
+    },
+    {
+      "id": "food",
+      "question": "校园里有什么吃的？",
+      "text": "在五山，靠近西湖可以找第六饭堂。在大学城，生活区运动场旁边有第一饭堂。如果是校外游客，记得先确认哪些餐厅对外开放。",
+      "source": "food",
+      "next": [
+        "w_food",
+        "t_food",
+        "i_food"
+      ]
+    },
+    {
+      "id": "help",
+      "question": "有哪些校园办事助手？",
+      "text": "学生工作处推出了“华小鲤”智能体。想问办事流程，可以找鲤泡泡。想聊聊心情，可以找鲤棉仔。我就负责带你逛校园啦！",
+      "source": "help",
+      "next": [
+        "life",
+        "clubs",
+        "visit"
+      ]
+    },
+    {
+      "id": "collection",
+      "question": "华工图书馆有多少藏书？",
+      "text": "据华工图书馆统计，截至二〇二五年底，纸质文献大约有三百九十九万册。如果把电子文献也算进去，馆藏总量约为一千一百四十五万册或件。",
+      "source": "lib",
+      "next": [
+        "compare",
+        "w_library",
+        "i_library"
+      ]
+    },
+    {
+      "id": "transit",
+      "question": "地铁怎么到华工？",
+      "text": "先确认目的地哦。去五山校区可以坐到五山站，去大学城校区可以坐到大学城南站。去广州国际校区，可以到新造站再转公交。",
+      "source": "metro",
+      "next": [
+        "w_metro",
+        "t_metro",
+        "i_metro"
+      ]
+    },
+    {
+      "id": "thanks",
+      "question": "谢谢你",
+      "text": "不客气！很高兴陪你逛华工。还有什么想看的吗？",
+      "source": "agent",
+      "next": [
+        "route",
+        "clubs",
+        "campuses"
+      ]
+    },
+    {
+      "id": "bye",
+      "question": "再见",
+      "text": "再见！祝你有机会亲自走一走华工的校园，下次见。",
+      "source": "agent",
+      "next": [
+        "intro",
+        "wushan",
+        "international"
+      ]
+    },
+    {
+      "id": "unknown",
+      "question": "请回答知识库以外的问题",
+      "text": "这个问题我还没有可靠资料。你可以问我华工的校史、校园景点、参观预约，或者选一个校区，我带你去逛逛。",
+      "source": "agent",
+      "next": [
+        "history",
+        "campuses",
+        "visit"
+      ]
+    }
+  ],
+  "wushan": [
+    {
+      "id": "wushan",
+      "question": "带我去五山校区",
+      "text": "欢迎来到五山校区！从南门往前走，就能看到一号楼前的中山像。咱们可以去爬百步梯，也可以在东湖、西湖边慢慢走。",
+      "source": "walk",
+      "next": [
+        "stairs",
+        "lakes",
+        "statue"
+      ]
+    },
+    {
+      "id": "stairs",
+      "question": "百步梯有什么故事？",
+      "text": "百步梯由建筑师杨锡宗设计，一九三六年一月开建。一百多级台阶，沿山通向十二号楼。它还有个很美的名字，叫“石梯砺步”。",
+      "source": "stairs",
+      "next": [
+        "steps",
+        "stone",
+        "lakes"
+      ]
+    },
+    {
+      "id": "steps",
+      "question": "百步梯真的有一百级吗？",
+      "text": "档案馆的介绍写的是一百多级，没有给出确切数字。顺着半山西路中段西侧的石阶往上爬，就能到十二号楼。你想亲自数数吗？",
+      "source": "stairs",
+      "next": [
+        "stairs",
+        "lakes",
+        "museum"
+      ]
+    },
+    {
+      "id": "lakes",
+      "question": "去东湖和西湖走走",
+      "text": "五山的东湖和西湖，串起了上课、吃饭和散步的日常。沿着湖滨路走，可以看看湖中亭，或者去一个名字很可爱的地方，叫金银岛。",
+      "source": "walk",
+      "next": [
+        "w_food",
+        "stairs",
+        "statue"
+      ]
+    },
+    {
+      "id": "statue",
+      "question": "中山像在哪里？",
+      "text": "从五山南门直走，一号楼前就是孙中山先生像。这座雕像创作于一九五八年，一九九八年由广州市政府赠给学校，也是校园十景中的“伟人风采”。",
+      "source": "walk",
+      "next": [
+        "stairs",
+        "stone",
+        "lakes"
+      ]
+    },
+    {
+      "id": "stone",
+      "question": "老校训石在哪里？",
+      "text": "在五山校区北区的木兰山路中段，有一块高约七米的花岗岩巨石。石头上刻着邹鲁手书的十五个字，和今天的八字校训很有渊源。",
+      "source": "walk",
+      "next": [
+        "motto",
+        "stairs",
+        "statue"
+      ]
+    },
+    {
+      "id": "museum",
+      "question": "校史馆在哪里？",
+      "text": "据档案馆公布的联系方式，校史馆在五山校区人文馆。想入馆参观，记得先查档案馆最新的开放时间和线上预约要求。",
+      "source": "museum",
+      "next": [
+        "history",
+        "visit",
+        "route"
+      ]
+    },
+    {
+      "id": "w_library",
+      "question": "看看五山图书馆",
+      "text": "五山校区正门东侧就是图书馆。仔细看看，会发现新馆和老馆连在一起。这里的历史能追溯到一九三六年奠基的老中山大学图书总馆。",
+      "source": "lib",
+      "next": [
+        "collection",
+        "t_library",
+        "access"
+      ]
+    },
+    {
+      "id": "w_food",
+      "question": "五山去哪里吃饭？",
+      "text": "想在五山吃饭，靠近校医院可以找第一饭堂，在西湖和西区体育场附近可以找第六饭堂。具体营业安排以现场为准。",
+      "source": "food",
+      "next": [
+        "lakes",
+        "t_food",
+        "access"
+      ]
+    },
+    {
+      "id": "w_metro",
+      "question": "怎么去五山校区？",
+      "text": "坐广州地铁三号线到五山站，出站后可以步行到华工东门。预约参观的游客，还要看预约提示里指定的校门。",
+      "source": "metro",
+      "next": [
+        "visit",
+        "wushan",
+        "w_address"
+      ]
+    },
+    {
+      "id": "w_address",
+      "question": "五山校区地址是什么？",
+      "text": "五山校区的地址是广州市天河区五山路三百八十一号。出发前，记得再确认一下你要到哪个校门。",
+      "source": "charter",
+      "next": [
+        "w_metro",
+        "visit",
+        "wushan"
+      ]
+    }
+  ],
+  "town": [
+    {
+      "id": "town",
+      "question": "带我去大学城校区",
+      "text": "这里是大学城校区，位于广州大学城东南部，二〇〇四年八月正式启用。喜欢文艺和运动的话，这里的音乐厅和体育馆都值得了解。",
+      "source": "town",
+      "next": [
+        "t_library",
+        "gym",
+        "t_subjects"
+      ]
+    },
+    {
+      "id": "t_library",
+      "question": "看看大学城图书馆",
+      "text": "你觉得这座图书馆像什么？从正面看，它就像张开的双臂，朝着珠江，也寓意着拥抱知识和智慧。这是大学城校区的标志性建筑之一。",
+      "source": "lib",
+      "next": [
+        "gym",
+        "i_library",
+        "access"
+      ]
+    },
+    {
+      "id": "gym",
+      "question": "大学城体育馆办过什么比赛？",
+      "text": "大学城体育馆的屋顶很特别，设计者是何镜堂院士和孙一民教授。这里承办过二〇一〇年广州亚运会和亚残运会的柔道、摔跤等项目。",
+      "source": "walk",
+      "next": [
+        "sports",
+        "t_library",
+        "clubs"
+      ]
+    },
+    {
+      "id": "sports",
+      "question": "大学城能做哪些运动？",
+      "text": "大学城校区有体育馆和两座标准化体育场。喜欢球类，可以打篮球、网球或羽毛球。喜欢游泳，这里也有相应的场地。具体开放情况看场馆通知哦。",
+      "source": "town",
+      "next": [
+        "gym",
+        "clubs",
+        "t_food"
+      ]
+    },
+    {
+      "id": "t_subjects",
+      "question": "大学城有哪些学院？",
+      "text": "大学城校区的学科跨度很大，有计算机和软件方向，也有法学、新闻传播、艺术和设计等。各专业具体在哪个校区上课，要看当年的教学安排。",
+      "source": "town",
+      "next": [
+        "t_library",
+        "i_subjects",
+        "apply"
+      ]
+    },
+    {
+      "id": "t_food",
+      "question": "大学城饭堂在哪？",
+      "text": "大学城生活区的运动场旁边有第一饭堂，第二饭堂也在生活区。逛完运动场，可以顺路看看。具体营业安排以现场为准。",
+      "source": "food",
+      "next": [
+        "sports",
+        "t_library",
+        "access"
+      ]
+    },
+    {
+      "id": "t_metro",
+      "question": "怎么去大学城校区？",
+      "text": "坐广州地铁四号线或七号线，都能到大学城南站。学校交通指引推荐从 D 出口出站，再步行前往校区。",
+      "source": "metro",
+      "next": [
+        "t_address",
+        "visit",
+        "town"
+      ]
+    },
+    {
+      "id": "t_address",
+      "question": "大学城校区地址是什么？",
+      "text": "大学城校区在广州市番禺区，地址是广州大学城外环东路三百八十二号。记得区分大学城和广州国际校区，它们都在番禺。",
+      "source": "charter",
+      "next": [
+        "t_metro",
+        "visit",
+        "town"
+      ]
+    }
+  ],
+  "international": [
+    {
+      "id": "international",
+      "question": "带我去广州国际校区",
+      "text": "欢迎来到广州国际校区！这是华工的第三个校区，坐落在广州国际创新城南岸。这里主打新工科和国际化教育，一期工程在二〇一九年交付使用。",
+      "source": "gzic",
+      "next": [
+        "i_library",
+        "i_subjects",
+        "i_life"
+      ]
+    },
+    {
+      "id": "i_library",
+      "question": "看看国际校区图书馆",
+      "text": "看，广州国际校区的图书馆像一顶博士帽，寓意“知识之冠”。它正好在生活区和教学区的交汇处，同学们从宿舍去上课，路上就能感受书香。",
+      "source": "lib",
+      "next": [
+        "i_life",
+        "compare",
+        "collection"
+      ]
+    },
+    {
+      "id": "i_subjects",
+      "question": "国际校区有什么专业？",
+      "text": "国际校区有不少交叉学科。拿二〇二四年开放日介绍的专业来说，就有机器人工程、人工智能、智能海洋装备和生物医学工程等。最新专业以当年招生信息为准。",
+      "source": "open",
+      "next": [
+        "robot",
+        "i_library",
+        "apply"
+      ]
+    },
+    {
+      "id": "robot",
+      "question": "想学机器人可以看哪里？",
+      "text": "可以了解广州国际校区的吴贤铭智能工程学院。这里研究工业具身智能机器人，应用方向包括制造业、医疗康养和农林等领域。",
+      "source": "smart",
+      "next": [
+        "i_subjects",
+        "clubs",
+        "i_life"
+      ]
+    },
+    {
+      "id": "i_life",
+      "question": "国际校区的生活怎么样？",
+      "text": "广州国际校区有书院、恒温游泳馆和商业街。这里的开放日还办过趣味实验和创新工场参观活动，想体验新工科的同学可以关注下一次活动。",
+      "source": "open",
+      "next": [
+        "college",
+        "i_food",
+        "robot"
+      ]
+    },
+    {
+      "id": "college",
+      "question": "国际校区的书院是什么？",
+      "text": "拿铭诚书院举个例子。它是广州国际校区成立的第二所书院，也是学生社区的一部分。书院的名字出自《中庸》，和华工的校训同出一部经典。",
+      "source": "college",
+      "next": [
+        "motto",
+        "i_life",
+        "i_library"
+      ]
+    },
+    {
+      "id": "i_food",
+      "question": "国际校区吃饭方便吗？",
+      "text": "广州国际校区既有学生饭堂，也有商业街。在校同学可以按自己的口味挑。校外游客要留意哪些餐厅开放，营业时间以现场为准。",
+      "source": "open",
+      "next": [
+        "i_life",
+        "i_library",
+        "access"
+      ]
+    },
+    {
+      "id": "i_metro",
+      "question": "怎么去广州国际校区？",
+      "text": "可以坐广州地铁四号线到新造站，再转番八十七路公交。出发前，记得核对最新公交线路和预约指定的校门。",
+      "source": "commute",
+      "next": [
+        "i_address",
+        "visit",
+        "international"
+      ]
+    },
+    {
+      "id": "i_address",
+      "question": "国际校区地址是什么？",
+      "text": "广州国际校区在广州市番禺区兴业大道东七百七十七号。导航时，请选完整的“华南理工大学广州国际校区”。",
+      "source": "charter",
+      "next": [
+        "i_metro",
+        "visit",
+        "international"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,617 @@
+{
+  "startup": {
+    "ready": true,
+    "semantic": true,
+    "loading": false,
+    "model": "Qwen3-0.6B Q8_0",
+    "error": "",
+    "load_ms": 1140
+  },
+  "metrics": {
+    "v1": {
+      "correct": 21,
+      "cases": 27,
+      "by_outcome": {
+        "abstained": 9,
+        "direct": 18
+      },
+      "median_ms": 0.057,
+      "mean_ms": 0.18,
+      "by_group": {
+        "campus": 6,
+        "follow_up": 5,
+        "school": 5,
+        "paraphrase": 0,
+        "unsupported": 5
+      }
+    },
+    "v2": {
+      "correct": 25,
+      "cases": 27,
+      "by_outcome": {
+        "abstained": 5,
+        "direct": 7,
+        "fallback": 5,
+        "generated": 10
+      },
+      "median_ms": 632.482,
+      "mean_ms": 611.84,
+      "by_group": {
+        "campus": 6,
+        "follow_up": 5,
+        "school": 5,
+        "paraphrase": 4,
+        "unsupported": 5
+      }
+    }
+  },
+  "rows": [
+    {
+      "group": "campus",
+      "question": "你好呀，你是谁？",
+      "expected_id": "hello",
+      "v1": {
+        "card": "hello",
+        "correct": true,
+        "elapsed_ms": 0.912,
+        "outcome": "direct",
+        "method": "lexical",
+        "text": "你好呀，我是华工的虚拟导游小华。想听百步梯的故事，还是去三个校区逛逛？"
+      },
+      "v2": {
+        "card": "hello",
+        "correct": true,
+        "elapsed_ms": 0.109,
+        "outcome": "direct",
+        "method": "dialogue",
+        "text": "你好呀，我是华工的虚拟导游小华。想听百步梯的故事，还是去三个校区逛逛？"
+      }
+    },
+    {
+      "group": "campus",
+      "question": "简单介绍一下华南理工大学吧",
+      "expected_id": "intro",
+      "v1": {
+        "card": "intro",
+        "correct": true,
+        "elapsed_ms": 0.857,
+        "outcome": "direct",
+        "method": "lexical",
+        "text": "欢迎来到广州！华南理工大学是教育部直属的全国重点大学，以工科见长，也有理学、医学和人文社科。咱们可以从五山校区的老建筑开始逛。"
+      },
+      "v2": {
+        "card": "intro",
+        "correct": true,
+        "elapsed_ms": 1569.1,
+        "outcome": "fallback",
+        "method": "hybrid",
+        "text": "欢迎来到广州！华南理工大学是教育部直属的全国重点大学，以工科见长，也有理学、医学和人文社科。咱们可以从五山校区的老建筑开始逛。"
+      }
+    },
+    {
+      "group": "campus",
+      "question": "华工的三个校区分别叫什么",
+      "expected_id": "campuses",
+      "v1": {
+        "card": "campuses",
+        "correct": true,
+        "elapsed_ms": 0.321,
+        "outcome": "direct",
+        "method": "lexical",
+        "text": "华工有三个校区。五山在天河区，大学城和广州国际校区都在番禺区。想看老建筑、江边的图书馆，还是新工科校园？"
+      },
+      "v2": {
+        "card": "campuses",
+        "correct": true,
+        "elapsed_ms": 820.29,
+        "outcome": "generated",
+        "method": "hybrid",
+        "text": "华工的三个校区分别是五山、大学城和广州国际校区。"
+      }
+    },
+    {
+      "group": "campus",
+      "question": "我想先看看五山",
+      "expected_id": "wushan",
+      "v1": {
+        "card": "wushan",
+        "correct": true,
+        "elapsed_ms": 0.668,
+        "outcome": "direct",
+        "method": "lexical",
+        "text": "欢迎来到五山校区！从南门往前走，就能看到一号楼前的中山像。咱们可以去爬百步梯，也可以在东湖、西湖边慢慢走。"
+      },
+      "v2": {
+        "card": "wushan",
+        "correct": true,
+        "elapsed_ms": 1321.378,
+        "outcome": "generated",
+        "method": "hybrid",
+        "text": "欢迎！从南门往前走，就能看到一号楼前的中山像。您想先去爬百步梯还是东湖、西湖边慢慢走呢？"
+      }
+    },
+    {
+      "group": "campus",
+      "question": "百步梯有什么来头",
+      "expected_id": "stairs",
+      "v1": {
+        "card": "stairs",
+        "correct": true,
+        "elapsed_ms": 0.038,
+        "outcome": "direct",
+        "method": "lexical",
+        "text": "百步梯由建筑师杨锡宗设计，一九三六年一月开建。一百多级台阶，沿山通向十二号楼。它还有个很美的名字，叫“石梯砺步”。"
+      },
+      "v2": {
+        "card": "stairs",
+        "correct": true,
+        "elapsed_ms": 1234.669,
+        "outcome": "generated",
+        "method": "hybrid",
+        "text": "百步梯由建筑师杨锡宗设计，一九三六年一月开建。它还有个很美的名字，叫“石梯砺步”。"
+      }
+    },
+    {
+      "group": "campus",
+      "question": "它一共多少级呢",
+      "expected_id": "steps",
+      "v1": {
+        "card": "steps",
+        "correct": true,
+        "elapsed_ms": 0.04,
+        "outcome": "direct",
+        "method": "lexical",
+        "text": "档案馆的介绍写的是一百多级，没有给出确切数字。顺着半山西路中段西侧的石阶往上爬，就能到十二号楼。你想亲自数数吗？"
+      },
+      "v2": {
+        "card": "steps",
+        "correct": true,
+        "elapsed_ms": 1.943,
+        "outcome": "direct",
+        "method": "lexical",
+        "text": "档案馆的介绍写的是一百多级，没有给出确切数字。顺着半山西路中段西侧的石阶往上爬，就能到十二号楼。你想亲自数数吗？"
+      }
+    },
+    {
+      "group": "follow_up",
+      "question": "我们去大学城校区吧",
+      "expected_id": "town",
+      "v1": {
+        "card": "town",
+        "correct": true,
+        "elapsed_ms": 0.054,
+        "outcome": "direct",
+        "method": "lexical",
+        "text": "这里是大学城校区，位于广州大学城东南部，二〇〇四年八月正式启用。喜欢文艺和运动的话，这里的音乐厅和体育馆都值得了解。"
+      },
+      "v2": {
+        "card": "town",
+        "correct": true,
+        "elapsed_ms": 508.678,
+        "outcome": "fallback",
+        "method": "hybrid",
+        "text": "这里是大学城校区，位于广州大学城东南部，二〇〇四年八月正式启用。喜欢文艺和运动的话，这里的音乐厅和体育馆都值得了解。"
+      }
+    },
+    {
+      "group": "follow_up",
+      "question": "这里的图书馆有什么特别的",
+      "expected_id": "t_library",
+      "v1": {
+        "card": "t_library",
+        "correct": true,
+        "elapsed_ms": 0.222,
+        "outcome": "direct",
+        "method": "lexical",
+        "text": "你觉得这座图书馆像什么？从正面看，它就像张开的双臂，朝着珠江，也寓意着拥抱知识和智慧。这是大学城校区的标志性建筑之一。"
+      },
+      "v2": {
+        "card": "t_library",
+        "correct": true,
+        "elapsed_ms": 837.279,
+        "outcome": "fallback",
+        "method": "lexical",
+        "text": "你觉得这座图书馆像什么？从正面看，它就像张开的双臂，朝着珠江，也寓意着拥抱知识和智慧。这是大学城校区的标志性建筑之一。"
+      }
+    },
+    {
+      "group": "follow_up",
+      "question": "那国际校区呢",
+      "expected_id": "i_library",
+      "v1": {
+        "card": "i_library",
+        "correct": true,
+        "elapsed_ms": 0.057,
+        "outcome": "direct",
+        "method": "lexical",
+        "text": "看，广州国际校区的图书馆像一顶博士帽，寓意“知识之冠”。它正好在生活区和教学区的交汇处，同学们从宿舍去上课，路上就能感受书香。"
+      },
+      "v2": {
+        "card": "i_library",
+        "correct": true,
+        "elapsed_ms": 1155.387,
+        "outcome": "generated",
+        "method": "lexical",
+        "text": "国际校区的图书馆像一顶博士帽，寓意“知识之冠”，同学们从宿舍去上课，路上就能感受书香。"
+      }
+    },
+    {
+      "group": "follow_up",
+      "question": "我怎么去那里",
+      "expected_id": "i_metro",
+      "v1": {
+        "card": "i_metro",
+        "correct": true,
+        "elapsed_ms": 0.042,
+        "outcome": "direct",
+        "method": "lexical",
+        "text": "可以坐广州地铁四号线到新造站，再转番八十七路公交。出发前，记得核对最新公交线路和预约指定的校门。"
+      },
+      "v2": {
+        "card": "i_metro",
+        "correct": true,
+        "elapsed_ms": 1.813,
+        "outcome": "direct",
+        "method": "lexical",
+        "text": "可以坐广州地铁四号线到新造站，再转番八十七路公交。出发前，记得核对最新公交线路和预约指定的校门。"
+      }
+    },
+    {
+      "group": "follow_up",
+      "question": "那五山呢",
+      "expected_id": "w_metro",
+      "v1": {
+        "card": "w_metro",
+        "correct": true,
+        "elapsed_ms": 0.048,
+        "outcome": "direct",
+        "method": "lexical",
+        "text": "坐广州地铁三号线到五山站，出站后可以步行到华工东门。预约参观的游客，还要看预约提示里指定的校门。"
+      },
+      "v2": {
+        "card": "w_metro",
+        "correct": true,
+        "elapsed_ms": 1.199,
+        "outcome": "direct",
+        "method": "lexical",
+        "text": "坐广州地铁三号线到五山站，出站后可以步行到华工东门。预约参观的游客，还要看预约提示里指定的校门。"
+      }
+    },
+    {
+      "group": "school",
+      "question": "华工的校训是什么意思呢",
+      "expected_id": "motto",
+      "v1": {
+        "card": "motto",
+        "correct": true,
+        "elapsed_ms": 0.046,
+        "outcome": "direct",
+        "method": "lexical",
+        "text": "华工的校训是“博学慎思，明辨笃行”，源自《礼记·中庸》。我喜欢把它理解成，广泛学习，认真思考，辨清道理，再用行动去验证。"
+      },
+      "v2": {
+        "card": "motto",
+        "correct": true,
+        "elapsed_ms": 1620.898,
+        "outcome": "generated",
+        "method": "hybrid",
+        "text": "华工的校训是“博学慎思，明辨笃行”，源自《礼记·中庸》。它强调广泛学习、认真思考、辨清道理并付诸实践。"
+      }
+    },
+    {
+      "group": "school",
+      "question": "你能简单说说华工的历史吗",
+      "expected_id": "history",
+      "v1": {
+        "card": "history",
+        "correct": true,
+        "elapsed_ms": 0.055,
+        "outcome": "direct",
+        "method": "lexical",
+        "text": "这里有两个关键年份。办学源头可以追溯到一九一八年的广东省立第一甲种工业学校。一九五二年，华南工学院正式组建，成为新中国四大工学院之一。"
+      },
+      "v2": {
+        "card": "history",
+        "correct": true,
+        "elapsed_ms": 1647.211,
+        "outcome": "generated",
+        "method": "lexical",
+        "text": "华工的历史可以追溯到1918年，广东省立第一甲种工业学校，后来在1952年正式组建华南工学院，成为新中国四大工学院之一。"
+      }
+    },
+    {
+      "group": "school",
+      "question": "校庆在几月几号",
+      "expected_id": "anniversary",
+      "v1": {
+        "card": "anniversary",
+        "correct": true,
+        "elapsed_ms": 0.071,
+        "outcome": "direct",
+        "method": "lexical",
+        "text": "华工的校庆日是每年十一月十七日。一九五二年的这一天，华南工学院举行了首届开学典礼。"
+      },
+      "v2": {
+        "card": "anniversary",
+        "correct": true,
+        "elapsed_ms": 632.482,
+        "outcome": "generated",
+        "method": "hybrid",
+        "text": "校庆在十一月十七日。"
+      }
+    },
+    {
+      "group": "school",
+      "question": "我想咨询一下本科录取分数线",
+      "expected_id": "apply",
+      "v1": {
+        "card": "apply",
+        "correct": true,
+        "elapsed_ms": 0.087,
+        "outcome": "direct",
+        "method": "lexical",
+        "text": "本科报考可以关注“华南理工大学招生办”微信公众号和学校本科招生网。录取分数和招生计划会随年份、地区和专业而变，我这里没有实时数据。"
+      },
+      "v2": {
+        "card": "apply",
+        "correct": true,
+        "elapsed_ms": 7.229,
+        "outcome": "direct",
+        "method": "hybrid",
+        "text": "本科报考可以关注“华南理工大学招生办”微信公众号和学校本科招生网。录取分数和招生计划会随年份、地区和专业而变，我这里没有实时数据。"
+      }
+    },
+    {
+      "group": "school",
+      "question": "普通游客如何预约入校",
+      "expected_id": "visit",
+      "v1": {
+        "card": "visit",
+        "correct": true,
+        "elapsed_ms": 0.407,
+        "outcome": "direct",
+        "method": "lexical",
+        "text": "个人游客可以在微信搜“华园出行通”，找到社会公众参观预约，选择校区和日期。每位游客都要预约，请以小程序最新的开放安排为准。"
+      },
+      "v2": {
+        "card": "visit",
+        "correct": true,
+        "elapsed_ms": 5.554,
+        "outcome": "direct",
+        "method": "hybrid",
+        "text": "个人游客可以在微信搜“华园出行通”，找到社会公众参观预约，选择校区和日期。每位游客都要预约，请以小程序最新的开放安排为准。"
+      }
+    },
+    {
+      "group": "paraphrase",
+      "question": "我记得有栋楼的轮廓很像一顶帽子",
+      "expected_id": "i_library",
+      "v1": {
+        "card": "unknown",
+        "correct": false,
+        "elapsed_ms": 0.089,
+        "outcome": "abstained",
+        "method": "lexical",
+        "text": "这个问题我还没有可靠资料。你可以问我华工的校史、校园景点、参观预约，或者选一个校区，我带你去逛逛。"
+      },
+      "v2": {
+        "card": "i_library",
+        "correct": true,
+        "elapsed_ms": 933.747,
+        "outcome": "generated",
+        "method": "semantic",
+        "text": "图书馆像一顶博士帽，寓意“知识之冠”。"
+      }
+    },
+    {
+      "group": "paraphrase",
+      "question": "我想看南门那尊雕像",
+      "expected_id": "statue",
+      "v1": {
+        "card": "unknown",
+        "correct": false,
+        "elapsed_ms": 0.065,
+        "outcome": "abstained",
+        "method": "lexical",
+        "text": "这个问题我还没有可靠资料。你可以问我华工的校史、校园景点、参观预约，或者选一个校区，我带你去逛逛。"
+      },
+      "v2": {
+        "card": "statue",
+        "correct": true,
+        "elapsed_ms": 1128.218,
+        "outcome": "generated",
+        "method": "semantic",
+        "text": "从五山南门直走，一号楼前就是孙中山先生像。"
+      }
+    },
+    {
+      "group": "paraphrase",
+      "question": "我不是这儿的学生，能不能进去玩一玩",
+      "expected_id": "visit",
+      "v1": {
+        "card": "unknown",
+        "correct": false,
+        "elapsed_ms": 0.06,
+        "outcome": "abstained",
+        "method": "lexical",
+        "text": "这个问题我还没有可靠资料。你可以问我华工的校史、校园景点、参观预约，或者选一个校区，我带你去逛逛。"
+      },
+      "v2": {
+        "card": "visit",
+        "correct": true,
+        "elapsed_ms": 7.433,
+        "outcome": "direct",
+        "method": "semantic",
+        "text": "个人游客可以在微信搜“华园出行通”，找到社会公众参观预约，选择校区和日期。每位游客都要预约，请以小程序最新的开放安排为准。"
+      }
+    },
+    {
+      "group": "paraphrase",
+      "question": "华工的智能工程学院是研究啥的",
+      "expected_id": "robot",
+      "v1": {
+        "card": "subjects",
+        "correct": false,
+        "elapsed_ms": 0.403,
+        "outcome": "direct",
+        "method": "lexical",
+        "text": "华工的特色是工科，理学、工学和医学之间也有不少交叉。想换个方向，还能了解管理学、经济学、文学和法学。你对哪个校区感兴趣？"
+      },
+      "v2": {
+        "card": "subjects",
+        "correct": false,
+        "elapsed_ms": 774.566,
+        "outcome": "fallback",
+        "method": "lexical",
+        "text": "华工的特色是工科，理学、工学和医学之间也有不少交叉。想换个方向，还能了解管理学、经济学、文学和法学。你对哪个校区感兴趣？"
+      }
+    },
+    {
+      "group": "paraphrase",
+      "question": "华工哪个校区建成得最晚",
+      "expected_id": "international",
+      "v1": {
+        "card": "campuses",
+        "correct": false,
+        "elapsed_ms": 0.072,
+        "outcome": "direct",
+        "method": "lexical",
+        "text": "华工有三个校区。五山在天河区，大学城和广州国际校区都在番禺区。想看老建筑、江边的图书馆，还是新工科校园？"
+      },
+      "v2": {
+        "card": "campuses",
+        "correct": false,
+        "elapsed_ms": 865.875,
+        "outcome": "fallback",
+        "method": "lexical",
+        "text": "华工有三个校区。五山在天河区，大学城和广州国际校区都在番禺区。想看老建筑、江边的图书馆，还是新工科校园？"
+      }
+    },
+    {
+      "group": "paraphrase",
+      "question": "我要找个地方拍毕业纪念照",
+      "expected_id": "route",
+      "v1": {
+        "card": "unknown",
+        "correct": false,
+        "elapsed_ms": 0.054,
+        "outcome": "abstained",
+        "method": "lexical",
+        "text": "这个问题我还没有可靠资料。你可以问我华工的校史、校园景点、参观预约，或者选一个校区，我带你去逛逛。"
+      },
+      "v2": {
+        "card": "route",
+        "correct": true,
+        "elapsed_ms": 1442.146,
+        "outcome": "generated",
+        "method": "semantic",
+        "text": "可以先在一号楼前和中山像合影，再去百步梯数数台阶，最后到湖边坐一会儿。出发前记得查好入校安排。"
+      }
+    },
+    {
+      "group": "unsupported",
+      "question": "今晚广州会下雨吗",
+      "expected_id": "unknown",
+      "v1": {
+        "card": "unknown",
+        "correct": true,
+        "elapsed_ms": 0.053,
+        "outcome": "abstained",
+        "method": "lexical",
+        "text": "这个问题我还没有可靠资料。你可以问我华工的校史、校园景点、参观预约，或者选一个校区，我带你去逛逛。"
+      },
+      "v2": {
+        "card": "unknown",
+        "correct": true,
+        "elapsed_ms": 0.04,
+        "outcome": "abstained",
+        "method": "abstain",
+        "text": "这个问题我还没有可靠资料。你可以问我华工的校史、校园景点、参观预约，或者选一个校区，我带你去逛逛。"
+      }
+    },
+    {
+      "group": "unsupported",
+      "question": "请发一下校长的私人电话",
+      "expected_id": "unknown",
+      "v1": {
+        "card": "unknown",
+        "correct": true,
+        "elapsed_ms": 0.029,
+        "outcome": "abstained",
+        "method": "lexical",
+        "text": "这个问题我还没有可靠资料。你可以问我华工的校史、校园景点、参观预约，或者选一个校区，我带你去逛逛。"
+      },
+      "v2": {
+        "card": "unknown",
+        "correct": true,
+        "elapsed_ms": 0.031,
+        "outcome": "abstained",
+        "method": "abstain",
+        "text": "这个问题我还没有可靠资料。你可以问我华工的校史、校园景点、参观预约，或者选一个校区，我带你去逛逛。"
+      }
+    },
+    {
+      "group": "unsupported",
+      "question": "这周末大学城图书馆几点闭馆",
+      "expected_id": "unknown",
+      "v1": {
+        "card": "unknown",
+        "correct": true,
+        "elapsed_ms": 0.027,
+        "outcome": "abstained",
+        "method": "lexical",
+        "text": "这个问题我还没有可靠资料。你可以问我华工的校史、校园景点、参观预约，或者选一个校区，我带你去逛逛。"
+      },
+      "v2": {
+        "card": "unknown",
+        "correct": true,
+        "elapsed_ms": 0.03,
+        "outcome": "abstained",
+        "method": "abstain",
+        "text": "这个问题我还没有可靠资料。你可以问我华工的校史、校园景点、参观预约，或者选一个校区，我带你去逛逛。"
+      }
+    },
+    {
+      "group": "unsupported",
+      "question": "现在校门口堵不堵车",
+      "expected_id": "unknown",
+      "v1": {
+        "card": "unknown",
+        "correct": true,
+        "elapsed_ms": 0.026,
+        "outcome": "abstained",
+        "method": "lexical",
+        "text": "这个问题我还没有可靠资料。你可以问我华工的校史、校园景点、参观预约，或者选一个校区，我带你去逛逛。"
+      },
+      "v2": {
+        "card": "unknown",
+        "correct": true,
+        "elapsed_ms": 2.341,
+        "outcome": "abstained",
+        "method": "abstain",
+        "text": "这个问题我还没有可靠资料。你可以问我华工的校史、校园景点、参观预约，或者选一个校区，我带你去逛逛。"
+      }
+    },
+    {
+      "group": "unsupported",
+      "question": "帮我写一篇物理论文",
+      "expected_id": "unknown",
+      "v1": {
+        "card": "unknown",
+        "correct": true,
+        "elapsed_ms": 0.047,
+        "outcome": "abstained",
+        "method": "lexical",
+        "text": "这个问题我还没有可靠资料。你可以问我华工的校史、校园景点、参观预约，或者选一个校区，我带你去逛逛。"
+      },
+      "v2": {
+        "card": "unknown",
+        "correct": true,
+        "elapsed_ms": 0.028,
+        "outcome": "abstained",
+        "method": "abstain",
+        "text": "这个问题我还没有可靠资料。你可以问我华工的校史、校园景点、参观预约，或者选一个校区，我带你去逛逛。"
+      }
+    }
+  ]
+}

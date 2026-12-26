@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>遇见华工 · 与小华面对面</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="ui.css">
+<script defer src="live.js"></script><script defer src="app.js"></script><script defer src="mic.js"></script>
+</head>
+<body>
+<header>
+  <img src="mark.svg" width="41" height="41" alt="">
+  <strong>遇见华工</strong><small>MEET SCUT</small>
+  <span class="flex"></span>
+  <span id="engine"></span><button id="catalog" data-icon="book">导览手册</button>
+  <button id="settings" title="通话设置" aria-label="通话设置" data-icon="settings"></button>
+</header>
+<main>
+  <section class="video" aria-label="小华的虚拟视频通话">
+    <img id="campus" alt="" hidden><canvas width="512" height="512" id="face"></canvas>
+    <div class="shade"></div>
+    <div class="bar"><div class="live"><i></i><span id="status">在线</span></div>
+      <b>小华</b><small>AI 虚拟学姐</small>
+      <span class="flex"></span><button id="scene" hidden>看实景</button><button id="expand" data-icon="expand" title="放大画面" aria-label="放大画面"></button>
+    </div>
+    <div class="lower">
+      <div id="micFeedback" hidden><div id="partial"></div><div class="meter"><div id="level"></div></div></div><div id="caption"></div>
+      <div class="controls">
+        <button id="sound" data-icon="volume" title="关闭声音" aria-label="关闭声音"></button>
+        <button id="mic" data-icon="mic" title="开始语音对话"><span>语音对话</span></button>
+        <button id="interrupt" data-icon="stop" title="停止播报" aria-label="停止播报"></button>
+      </div>
+    </div>
+    <div id="ended" hidden><span>本次语音通话已结束</span><button>重新连接</button></div>
+  </section>
+  <section class="panel">
+    <div class="explore">
+      <div class="row"><h2>探索校园</h2><span class="flex"></span><button id="tour" data-icon="play">自动导览</button></div>
+      <div id="places"></div>
+    </div>
+    <div class="row head"><h2>对话记录</h2><span class="flex"></span><button id="export" data-icon="save" aria-label="保存对话" title="保存对话"></button><button id="clear" data-icon="trash" title="清空对话" aria-label="清空对话"></button></div>
+    <div id="history" role="log" aria-live="polite"></div>
+    <div id="bottom">
+      <div class="row"><span class="hint">你可以问</span><span class="flex"></span><button id="change" data-icon="refresh">换一换</button></div>
+      <div id="ideas"></div>
+      <form><input id="question" maxlength="240" autocomplete="off" placeholder="向小华提问，按回车发送…" aria-label="向小华提问"><button id="send" data-icon="send" aria-label="发送" type="submit"></button></form>
+    </div>
+  </section>
+</main>
+<footer>华南理工大学校园导览 · 课程作品<span>人物与语音由 AI 生成，校园信息以学校官网为准</span></footer>
+<dialog><div class="row"><h2 id="title"></h2><span class="flex"></span><button id="close" data-icon="x" title="关闭" aria-label="关闭"></button></div><div id="content"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>
+
+
+

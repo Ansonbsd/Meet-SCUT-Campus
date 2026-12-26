@@ -1,0 +1,20 @@
+{
+  "wushan": {
+    "image": "https://www.scut.edu.cn/_upload/article/images/05/b3/933ec55e4f7ea469cf967abbcec4/ff2cfb68-e199-45f2-977c-10bd31e7d07b.jpg",
+    "credit": "华南理工大学英文网",
+    "url": "https://www.scut.edu.cn/en/",
+    "caption": "五山校区 · 十二号楼"
+  },
+  "town": {
+    "image": "https://www2.scut.edu.cn/_upload/article/images/7b/78/dfbee3a9420dad73b358384c4bae/db6900b9-5f2c-4d40-9eaa-9cc167fd645b.jpg",
+    "credit": "华南理工大学大学城校区管委会",
+    "url": "https://www2.scut.edu.cn/scutnxq/8512/list.htm",
+    "caption": "大学城校区 · 图书馆"
+  },
+  "international": {
+    "image": "https://www2.scut.edu.cn/_upload/article/images/b5/ff/1587016b48f6a35b99b60f34065e/0a36a0d1-6763-451e-a1c8-9bddf791e3e5.jpg",
+    "credit": "华南理工大学广州国际校区",
+    "url": "https://www2.scut.edu.cn/gzic/30322/list.htm",
+    "caption": "广州国际校区 · 潋滟湖光"
+  }
+}
