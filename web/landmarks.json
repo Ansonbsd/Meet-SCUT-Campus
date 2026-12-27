@@ -1,0 +1,167 @@
+{
+  "wushan": {
+    "campus": "wushan",
+    "name": "十二号楼",
+    "x": 49,
+    "y": 16,
+    "image": "https://www2.scut.edu.cn/_upload/article/images/de/c4/017ca3064f28b3b1e9d1231625df/9f9c3af8-fb97-4f37-9b83-931645eccd42.jpg",
+    "url": "https://www2.scut.edu.cn/archives/2012/1121/c1645a28087/page.htm",
+    "credit": "华工档案馆",
+    "caption": "五山 · 十二号楼",
+    "panorama": true
+  },
+  "stairs": {
+    "campus": "wushan",
+    "name": "百步梯",
+    "x": 44,
+    "y": 39,
+    "image": "https://www2.scut.edu.cn/_upload/article/images/64/cb/eadad8554caf80dfdf4ffecc30c2/47fb6502-816c-4008-89e8-899639bf92ca.jpg",
+    "url": "https://www2.scut.edu.cn/archives/2012/1121/c1645a28053/page.htm",
+    "credit": "华工档案馆",
+    "caption": "五山 · 百步梯",
+    "panorama": true
+  },
+  "lakes": {
+    "campus": "wushan",
+    "name": "东湖",
+    "x": 78,
+    "y": 53,
+    "image": "https://www2.scut.edu.cn/_upload/article/images/83/17/eeef3c01435a945e04c7602600c1/60077734-57a0-4702-8003-c9ec57668f5d.jpg",
+    "url": "https://www2.scut.edu.cn/archives/2012/1121/c1645a28060/page.htm",
+    "credit": "华工档案馆",
+    "caption": "五山 · 东湖",
+    "panorama": true
+  },
+  "statue": {
+    "campus": "wushan",
+    "name": "中山像",
+    "x": 47,
+    "y": 65,
+    "image": "https://www2.scut.edu.cn/_upload/article/images/78/23/a3342ed74b81bf92bd247edabad2/737c97a0-7fc0-4683-81cb-b7d050033867.jpg",
+    "url": "https://www2.scut.edu.cn/archives/2012/1121/c1645a28146/page.htm",
+    "credit": "华工档案馆",
+    "caption": "五山 · 中山像",
+    "panorama": false
+  },
+  "stone": {
+    "campus": "wushan",
+    "name": "老校训石",
+    "x": 19,
+    "y": 21,
+    "image": "https://www2.scut.edu.cn/_upload/article/images/96/c0/8e367a89419a89eb641da090cb1e/6e1a5d13-7417-40c7-8caf-edd353c0034f.jpg",
+    "url": "https://www2.scut.edu.cn/archives/2012/1218/c1629a26402/page.htm",
+    "credit": "华工档案馆",
+    "caption": "五山 · 老校训石",
+    "panorama": false
+  },
+  "museum": {
+    "campus": "wushan",
+    "name": "人文馆",
+    "x": 18,
+    "y": 54,
+    "image": "https://www2.scut.edu.cn/_upload/article/images/80/ce/3f0d4a454a019a726804e3a0fae3/b52e6d4b-b00d-46a8-9187-0499a90ff93f.jpg",
+    "url": "https://www2.scut.edu.cn/archives/2012/1121/c1645a28031/page.htm",
+    "credit": "华工档案馆",
+    "caption": "五山 · 人文馆",
+    "panorama": false
+  },
+  "w_library": {
+    "campus": "wushan",
+    "name": "五山图书馆",
+    "x": 66,
+    "y": 82,
+    "image": "https://www.lib.scut.edu.cn/_upload/article/images/cf/c1/6f1a95b74ff691aceabdf1eee9ec/d2164906-704f-4b48-aa17-8767aec90838.jpg",
+    "url": "https://www.lib.scut.edu.cn/",
+    "credit": "华工图书馆",
+    "caption": "五山 · 五山图书馆",
+    "panorama": false
+  },
+  "town": {
+    "campus": "town",
+    "name": "教学区",
+    "x": 30,
+    "y": 36,
+    "image": "https://www2.scut.edu.cn/_upload/article/images/7b/78/dfbee3a9420dad73b358384c4bae/c2c87c9e-cbdc-4ff9-8628-afa2fca8931f.jpg",
+    "url": "https://www2.scut.edu.cn/scutnxq/8512/list.htm",
+    "credit": "大学城校区管委会",
+    "caption": "大学城 · 教学区",
+    "panorama": false
+  },
+  "t_library": {
+    "campus": "town",
+    "name": "大学城图书馆",
+    "x": 65,
+    "y": 24,
+    "image": "https://www2.scut.edu.cn/_upload/article/images/7b/78/dfbee3a9420dad73b358384c4bae/db6900b9-5f2c-4d40-9eaa-9cc167fd645b.jpg",
+    "url": "https://www2.scut.edu.cn/scutnxq/8512/list.htm",
+    "credit": "大学城校区管委会",
+    "caption": "大学城 · 大学城图书馆",
+    "panorama": true
+  },
+  "gym": {
+    "campus": "town",
+    "name": "体育馆",
+    "x": 28,
+    "y": 74,
+    "image": "https://www2.scut.edu.cn/_upload/article/images/7b/78/dfbee3a9420dad73b358384c4bae/29dc3e25-b8db-476d-860c-c019adb04100.jpg",
+    "url": "https://www2.scut.edu.cn/scutnxq/8512/list.htm",
+    "credit": "大学城校区管委会",
+    "caption": "大学城 · 体育馆",
+    "panorama": false
+  },
+  "music": {
+    "campus": "town",
+    "name": "音乐厅",
+    "x": 72,
+    "y": 66,
+    "image": "https://www2.scut.edu.cn/_upload/article/images/7b/78/dfbee3a9420dad73b358384c4bae/a7cbdcd8-a3f2-4c56-9e54-a72fe5229c79.jpg",
+    "url": "https://www2.scut.edu.cn/scutnxq/8512/list.htm",
+    "credit": "大学城校区管委会",
+    "caption": "大学城 · 音乐厅",
+    "panorama": false
+  },
+  "international": {
+    "campus": "international",
+    "name": "湖畔",
+    "x": 36,
+    "y": 58,
+    "image": "https://www2.scut.edu.cn/_upload/article/images/b5/ff/1587016b48f6a35b99b60f34065e/0a36a0d1-6763-451e-a1c8-9bddf791e3e5.jpg",
+    "url": "https://www2.scut.edu.cn/gzic/30322/list.htm",
+    "credit": "广州国际校区",
+    "caption": "广州国际 · 湖畔",
+    "panorama": true
+  },
+  "i_library": {
+    "campus": "international",
+    "name": "国际校区图书馆",
+    "x": 62,
+    "y": 31,
+    "image": "https://www.lib.scut.edu.cn/_upload/article/images/dc/2d/6f1121754d168d1821d603e11f94/17eb6b37-d593-4805-8acf-53846c1dca7e.jpg",
+    "url": "https://www.lib.scut.edu.cn/",
+    "credit": "华工图书馆",
+    "caption": "广州国际 · 国际校区图书馆",
+    "panorama": true
+  },
+  "i_subjects": {
+    "campus": "international",
+    "name": "公共实验楼",
+    "x": 20,
+    "y": 21,
+    "image": "https://www2.scut.edu.cn/_upload/article/images/b2/09/84aa8e014122a8409a7502df7f26/26096730-d2ac-4d16-9a24-e8ae95fdbf4c.jpg",
+    "url": "https://www2.scut.edu.cn/gzic/30322/list.htm",
+    "credit": "广州国际校区",
+    "caption": "广州国际 · 公共实验楼",
+    "panorama": false
+  },
+  "i_life": {
+    "campus": "international",
+    "name": "校园入口",
+    "x": 70,
+    "y": 79,
+    "image": "https://www2.scut.edu.cn/_upload/article/images/68/a0/f5f164f744a09642c8fd2d54df05/53867577-39f4-46e4-b2f6-bfd7bc17f159.jpg",
+    "url": "https://www2.scut.edu.cn/gzic/30322/list.htm",
+    "credit": "广州国际校区",
+    "caption": "广州国际 · 校园入口",
+    "panorama": false
+  }
+}

@@ -17,9 +17,12 @@ __pycache__/
 *.pt
 /narration/
 /web/frames/
+/web/photos/
 /voice/lib/**
 !/voice/lib/**/
 !/voice/lib/sherpa_onnx-2.0.4.dist-info/licenses/LICENSE
 !/voice/lib/numpy-2.5.5.dist-info/licenses/LICENSE.txt
 !/voice/lib/onnxruntime/LICENSE
 !/voice/lib/onnxruntime/ThirdPartyNotices.txt
+
+.campus-cache/

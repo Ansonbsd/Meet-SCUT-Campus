@@ -4,19 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>遇见华工 · 与小华面对面</title>
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="ui.css">
-<script defer src="live.js"></script><script defer src="app.js"></script><script defer src="mic.js"></script>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="explore.css">
+<link rel="stylesheet" href="walk/walk.css">
+<script defer src="live.js"></script><script defer src="dialogue.js"></script>
+<script defer src="explore.js"></script><script defer src="panorama.js"></script><script defer src="practice.js"></script>
+<script defer src="app.js"></script><script defer src="mic.js"></script>
 </head>
 <body>
 <header>
   <img src="mark.svg" width="41" height="41" alt="">
   <strong>遇见华工</strong><small>MEET SCUT</small>
   <span class="flex"></span>
-  <span id="engine"></span><button id="catalog" data-icon="book">导览手册</button>
+  <span id="engine"></span><button id="roam" data-icon="globe">3D 漫游</button><button id="catalog" data-icon="book">导览手册</button>
   <button id="settings" title="通话设置" aria-label="通话设置" data-icon="settings"></button>
 </header>
 <main>
   <section class="video" aria-label="小华的虚拟视频通话">
+    <div id="sphere" hidden>
+      <canvas id="view" tabindex="0" aria-label="校园示意全景。拖动或用方向键旋转，滚轮缩放"></canvas>
+      <div id="hotspots"></div>
+      <div class="panoTools">
+        <button id="prevView" aria-label="上一处全景">‹</button>
+        <button id="recenter">回正</button>
+        <button id="nextView" aria-label="下一处全景">›</button>
+        <button id="leaveView">退出全景</button>
+      </div>
+    </div>
     <img id="campus" alt="" hidden><canvas width="512" height="512" id="face"></canvas>
     <div class="shade"></div>
     <div class="bar"><div class="live"><i></i><span id="status">在线</span></div>
@@ -24,6 +37,7 @@
       <span class="flex"></span><button id="scene" hidden>看实景</button><button id="expand" data-icon="expand" title="放大画面" aria-label="放大画面"></button>
     </div>
     <div class="lower">
+      <button id="where" hidden></button>
       <div id="micFeedback" hidden><div id="partial"></div><div class="meter"><div id="level"></div></div></div><div id="caption"></div>
       <div class="controls">
         <button id="sound" data-icon="volume" title="关闭声音" aria-label="关闭声音"></button>
@@ -37,7 +51,15 @@
     <div class="explore">
       <div class="row"><h2>探索校园</h2><span class="flex"></span><button id="tour" data-icon="play">自动导览</button></div>
       <div id="places"></div>
+      <nav id="tools" aria-label="校园体验">
+        <button id="map" data-icon="map">校园地图</button>
+        <button id="vr" data-icon="globe">360° 全景</button>
+        <button id="plan" data-icon="route">定制路线</button>
+        <button id="play" data-icon="cup">探索挑战</button>
+      </nav>
     </div>
+    <div id="trip" hidden></div>
+    <section id="exercise" aria-live="polite" hidden></section>
     <div class="row head"><h2>对话记录</h2><span class="flex"></span><button id="export" data-icon="save" aria-label="保存对话" title="保存对话"></button><button id="clear" data-icon="trash" title="清空对话" aria-label="清空对话"></button></div>
     <div id="history" role="log" aria-live="polite"></div>
     <div id="bottom">
@@ -47,9 +69,61 @@
     </div>
   </section>
 </main>
-<footer>华南理工大学校园导览 · 课程作品<span>人物与语音由 AI 生成，校园信息以学校官网为准</span></footer>
+<footer>华南理工大学校园导览 · 课程作品<span>人物与语音由 AI 生成，校园信息以学校官网为准</span><button id="lab">语音实测</button></footer>
 <dialog><div class="row"><h2 id="title"></h2><span class="flex"></span><button id="close" data-icon="x" title="关闭" aria-label="关闭"></button></div><div id="content"></div></dialog>
 <div id="toast" role="status" hidden></div>
+<template id="roamUI">
+ <div id="roaming">
+  <canvas id="world" aria-label="三维校园。拖动旋转，滚轮缩放，方向键或 WASD 沿路行走" tabindex="0"></canvas>
+  <div id="pins"></div>
+  <div class="rtop">
+   <button id="rExit" class="glass" title="返回视频通话"><span>‹</span> 返回</button>
+   <div id="rSites" class="glass"></div>
+   <button id="rMap" class="glass">选地点</button>
+  </div>
+  <aside id="rInfo" class="glass">
+   <div class="rTag" id="rTag"></div>
+   <strong id="rGoal"></strong>
+   <div class="rTrack"><div id="rDone"></div></div>
+   <div id="rProgress"></div>
+   <button id="rHighlights">三校精华游 · 10 站 ↗</button>
+  </aside>
+  <button id="rMini" title="打开全校地图"><canvas id="miniMap" width="380" height="380"></canvas><b>北</b></button>
+  <div id="rViews" class="glass">
+   <button data-view="follow">跟随</button><button data-view="portrait" title="近看小华，行走时会暂停">近景</button><button data-view="sky">俯瞰</button><button data-view="overview">全校</button>
+  </div>
+  <div id="rBottom">
+   <article id="rSpeech" class="glass">
+    <div id="rPortrait"></div>
+    <div class="words">
+     <div class="rName">小华 <small>AI 学姐</small><span id="rState"></span><button id="rPhoto">看实景 ↗</button></div>
+     <div id="rText" aria-live="polite"></div>
+    </div>
+   </article>
+   <div id="rButtons" class="glass">
+    <button id="rPrev" title="上一站" aria-label="上一站">‹</button>
+    <button id="rGo">跟学姐出发</button>
+    <button id="rNext" title="下一站" aria-label="下一站">›</button>
+    <button id="rSkip">直达</button><button id="rSpeed" title="切换步行速度，1× 为自然步速">1×</button>
+   </div>
+   <div id="rInput" class="glass">
+    <form id="rAsk"><input id="rQuestion" aria-label="向学姐提问或说出目的地" maxlength="240" autocomplete="off" placeholder="带我去图书馆…"><button aria-label="发送问题" id="rSend"></button></form>
+   </div>
+  </div>
+  <div id="rCredits">校园示意模型 · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a></div>
+  <div id="rPanel" hidden>
+   <section>
+    <div class="row"><b id="rMapName"></b><span class="flex"></span><button id="rAll">三校精华游</button><button id="rClose">关闭 ×</button></div>
+    <div id="rLayout">
+     <div id="rPaper"><canvas id="rAtlas" aria-label="校园平面图，点击目的地让小华带路"></canvas></div>
+     <div id="rSide"><input id="rSearch" aria-label="查找建筑或讲解点" placeholder="搜索楼名或讲解点"><div id="rList"></div></div>
+    </div>
+    <small>点选建筑或道路即可带路 · 模型仅供虚拟参观 · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a></small>
+   </section>
+  </div>
+  <div id="rLoading">正在搭建校园…</div>
+ </div>
+</template>
 </body>
 </html>
 

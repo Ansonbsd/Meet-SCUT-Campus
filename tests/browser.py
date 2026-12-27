@@ -66,7 +66,11 @@ with sync_playwright() as w:
     page.reload(wait_until="domcontentloaded")
     page.click('[data-scene=international]')
     wait("current.id==='international' && player!==null")
-    assert not page.is_visible('#scene')
+    if page.evaluate("info.photos.includes('international')"):
+        page.wait_for_selector('#scene')
+        assert page.evaluate("$('campus').src.endsWith('/photos/international.jpg') && $('campus').naturalWidth>0")
+    else:
+        assert not page.is_visible('#scene')
     page.set_viewport_size({'width':375,'height':812})
     assert page.evaluate('document.documentElement.scrollWidth')<=375
     print("Passed offline campus fallback, mobile width.",flush=True)

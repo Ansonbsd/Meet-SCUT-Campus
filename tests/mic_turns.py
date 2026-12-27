@@ -75,10 +75,14 @@ def check_turns(browser):
       }).observe($('micFeedback'),{childList:true,characterData:true,subtree:true,attributes:true})
     }""")
     p.click('#mic')
-    wait(p,"stage==='聆听中' && micNode instanceof AudioWorkletNode")
+    wait(p,"stage==='聆听中' && !!micNode")
+    pipeline=p.evaluate("micNode.constructor.name")
+    assert pipeline in ('AudioWorkletNode','ScriptProcessorNode'),pipeline
+    if '--require-worklet' in sys.argv:assert pipeline=='AudioWorkletNode'
     wait(p,"stage==='讲解中' && !!player && current.id==='town'")
     assert p.evaluate("peak>8 && previews.length>0")
-    print('AudioWorklet partial feedback:',p.evaluate("Array.from(new Set(previews))"),flush=True)
+    print(pipeline,'partial feedback:',p.evaluate("Array.from(new Set(previews))"),flush=True)
+    print('First turn latency:',p.evaluate("measure.entries[0]"),flush=True)
     print('First answer from',p.evaluate("current.generated?'local Qwen':'source card'"),flush=True)
     p.wait_for_timeout(420)
     inject_question(p)
@@ -214,13 +218,34 @@ def check_echo(browser):
     print('Rejected delayed loudspeaker signal, accepted a second voice over it.',flush=True)
     p.close()
 
+def check_tour(browser):
+    p=page_for(browser)
+    p.evaluate("""()=>navigator.mediaDevices.getUserMedia=async()=>{
+        window.loopback=ac.createMediaStreamDestination()
+        return loopback.stream
+    }""")
+    p.click('#mic')
+    wait(p,"stage==='聆听中'")
+    p.click('#tour')
+    wait(p,"auto && current.id==='intro' && !!player")
+    p.wait_for_timeout(950)
+    inject_question(p,echo=True)
+    wait(p,"current.id==='town' && !!player && !auto")
+    assert p.evaluate("walk.offset>.45 && walk.index===0 && measure.entries.at(-1).打断毫秒>0")
+    print('Interrupted tour latency:',p.evaluate('measure.entries.at(-1)'),flush=True)
+    p.click('#tour')
+    wait(p,"auto && current.id==='intro' && !!player")
+    assert p.evaluate("ac.currentTime-started>.35 && walk.ids[1]==='wushan'")
+    p.close()
+    print('Resumed the interrupted guide at its original audio position.',flush=True)
+
 if __name__=='__main__':
     with sync_playwright() as w:
         browser=w.chromium.launch(channel='chrome',headless=True,args=[
             '--mute-audio','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream',
             '--use-file-for-fake-audio-capture='+str(wav)+'%noloop'])
-        for fn in [check_turns,check_echo,check_generated,check_single,check_recovery,check_cancel,check_permission]:
-            if len(sys.argv)<3 or fn.__name__ in sys.argv[2:]:
+        for fn in [check_turns,check_echo,check_generated,check_tour,check_single,check_recovery,check_cancel,check_permission]:
+            if not any(s.startswith('check_') for s in sys.argv[2:]) or fn.__name__ in sys.argv[2:]:
                 if fn==check_recovery:
                     replay=w.chromium.launch(channel='chrome',headless=True,args=[
                         '--mute-audio','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream',

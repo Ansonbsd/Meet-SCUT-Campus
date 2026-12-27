@@ -177,18 +177,20 @@ const actor={
   const nod=t-this.nodAt,bend=nod<0||nod>1?0:sin(nod*PI)**2*sin(nod*5.2)
   const mood=speaking?this.mood:'idle'
   const energy=control[0],pulse=sin(t*1.76+this.seed)
-  const angular=(mood==='happy'?1.3:.9)
+  const style=tones[mood]||tones.explain
+  const angular=.72+style.nod*.3
+  const scenic=speaking&&video.classList.contains('show-scene')&&elapsed<2.6
   const ease=(i,to,speed=6)=>{v[i]+=(to-v[i])*(1-exp(-dt*speed))}
-  ease(0,.58*pulse+sin(t*.79)*.64+3.8*bend+attend*1.35-2.4*ponder+energy*.72)
-  ease(1,angular*(sin(t*.81)*2.3+1.2*sin(t*1.46))+2.3*ponder+this.lookX*pointing*1.2)
-  ease(2,1.35*sin(t*.67+2)+.52*sin(t*1.8)+1.85*attend-1.9*ponder)
+  ease(0,.58*pulse+sin(t*.79)*.64+3.8*bend*style.nod+attend*1.35-2.4*ponder+energy*.72)
+  ease(1,angular*(sin(t*.81)*2.3+1.2*sin(t*1.46))+2.3*ponder+this.lookX*pointing*1.2-(scenic?3.1:0))
+  ease(2,1.35*sin(t*.67+2)+.52*sin(t*1.8)+1.85*attend-1.9*ponder+style.tilt)
   v[3]=(blink>0&&blink<.22)?Math.sin(PI*Math.pow(blink/.22,.78))**1.7:0
-  ease(4,min(.5,max(-.35,control[2]*.7+(mood==='happy'?.21:mood==='think'?-.16:mood==='idle'?.045:-.015)-.14*ponder+.045*pulse)),13)
+  ease(4,min(.5,max(-.35,control[2]*.7+(speaking?style.smile:.045)-.14*ponder+.045*pulse)),13)
   v[5]=max(0,min(1.34,energy))
   v[6]=max(-1.18,min(1.18,control[1]))
-  ease(7,min(1.5,max(-1.5,-.08*v[1]+this.targetX+this.lookX*pointing+ponder*.8)),13)
+  ease(7,min(1.5,max(-1.5,-.08*v[1]+this.targetX+this.lookX*pointing+ponder*.8-(scenic?.92:0))),13)
   ease(8,min(.98,max(-.98,this.targetY+this.lookY*pointing*.61-ponder*.47)),14)
-  ease(9,.22*pulse+.54*attend+.26*energy+.3*ponder)
+  ease(9,.22*pulse+.54*attend+.26*energy+.3*ponder+style.brow)
   this.renderer.render(v)
   this.frames++;this.counter++
   if(now-this.countAt>=1000){

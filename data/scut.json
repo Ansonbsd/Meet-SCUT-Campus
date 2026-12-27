@@ -1,5 +1,17 @@
 {
   "sources": {
+    "building": {
+      "title": "华工档案馆 · 十二号楼",
+      "url": "https://www2.scut.edu.cn/archives/2012/1218/c1629a26384/page.htm"
+    },
+    "chemical": {
+      "title": "化学与化工学院 · 化学工程与工艺",
+      "url": "https://www2.scut.edu.cn/ce/hxgcygy_31849/list.htm"
+    },
+    "town_views": {
+      "title": "大学城校区管委会 · 校园风光",
+      "url": "https://www2.scut.edu.cn/scutnxq/8512/list.htm"
+    },
     "profile": {
       "title": "华南理工大学 · 学校简介",
       "url": "https://www.scut.edu.cn/new/9015/list.htm"
@@ -86,6 +98,13 @@
     }
   },
   "intro": [
+    {
+      "id": "chemical",
+      "question": "想学化工专业，可以了解什么？",
+      "text": "华工的化学工程与工艺专业隶属化学与化工学院。可以先了解化工原理、化工设计这两门课。具体就读校区和招生安排，请核对当年简章。",
+      "source": "chemical",
+      "next": ["apply", "subjects", "i_subjects"]
+    },
     {
       "id": "hello",
       "question": "你好",
@@ -375,6 +394,13 @@
   ],
   "wushan": [
     {
+      "id": "building",
+      "question": "十二号楼是谁设计的？",
+      "text": "五山校区的十二号楼坐落在萌渚岭上，原为国立中山大学法学院。它由林克明设计，一九三四年十月动工，一九三五年十一月竣工。",
+      "source": "building",
+      "next": ["stairs", "museum", "wushan"]
+    },
+    {
       "id": "wushan",
       "question": "带我去五山校区",
       "text": "欢迎来到五山校区！从南门往前走，就能看到一号楼前的中山像。咱们可以去爬百步梯，也可以在东湖、西湖边慢慢走。",
@@ -497,6 +523,13 @@
     }
   ],
   "town": [
+    {
+      "id": "music",
+      "question": "看看大学城音乐厅",
+      "text": "这里是大学城校区的音乐厅。你可以在校区的校园风光图集中，比较它和学术大讲堂的建筑外形。演出安排要另查最新公告。",
+      "source": "town_views",
+      "next": ["gym", "t_library", "town"]
+    },
     {
       "id": "town",
       "question": "带我去大学城校区",

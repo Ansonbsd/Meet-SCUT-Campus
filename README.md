@@ -1,12 +1,30 @@
 # 遇见华工 · Meet SCUT
 
+**新版完整运行包**　[前往 Releases 下载](https://github.com/ruojimy/Meet-SCUT-Campus/releases/latest)，解压后双击 `Start-3D.bat`。支持 Windows 10/11 64 位，建议使用 Chrome 或 Edge。
+
+本仓库基于 [wrq123456789/Meet-SCUT](https://github.com/wrq123456789/Meet-SCUT) 改进。三维校园、虚拟导览和人物模型为本地增强版本，非华南理工大学官方应用。代码仓库的 Source code 压缩包不包含完整运行环境，普通体验请下载 Releases 中的运行包。
+
+**三维校园漫游**　双击 `Start-3D.bat`，或从通话页点击「3D 漫游」。选「三校精华游」可以跟着小华连续参观 10 站，也可以说「带我去百步梯」，边走边问。收录三个校区 295 个建筑轮廓、39 个讲解点。模型为校园外部示意，不能用于实地导航。
+
+小华沿用通话中的实时人脸，讲解和走路由 54 根骨骼驱动。点「近景」观察表情、口型和手势，切回「跟随」看她沿路行走。单校区从 1× 自然步速开始。三校精华游从 12× 开始，可点倍速按钮切换。
+
+[两版画面对照](Results/walk-comparison.html) · [有声实机演示](Results/3D-Xiaohua.mp4) · [人物近景](Results/3D-Portrait.png) · [可编辑的 Blender 模型](Results/Xiaohua-Rig.blend) · [操作、实景参考与验证方法](notes/三维校园.md)
+
+[五山广场](Results/3D-Wushan.png) · [带路画面](Results/3D-Guide.png) · [百步梯](Results/3D-Stairs.png) · [大学城图书馆](Results/3D-Town.png) · [广州国际校区图书馆](Results/3D-International.png)
+
+地图数据 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供。
+
+**本地增强版 · P0 / P1**　已恢复运行环境的目录可直接双击 `Start.bat`。先试试“我是高中生，想学计算机，帮我规划十五分钟的路线”，讲解时插话问“大学城怎么坐地铁”，再说“继续导览”。
+
+[新版演示步骤与实测记录](notes/升级说明.md) · [15 处地标与图片来源](web/landmarks.json) · [三维全景生成脚本](tools/campus_panos.py)
+
 小华是一位虚构的校园讲解员。你可以和她用普通话聊华南理工大学的三个校区，听她讲百步梯的故事，也可以在讲解途中插话，换一个地点继续逛。本项目为《元宇宙导论与实践》课程作品，与学校官方服务无关。
 
-**[下载 Windows x64 完整运行包（1.12 GiB）](https://github.com/wrq123456789/Meet-SCUT/releases/download/v2.0.0/MeetSCUT2.zip)** · [观看演示](https://github.com/wrq123456789/Meet-SCUT/raw/refs/heads/main/Results/Demo.mp4) · [英文报告](Report.docx) · [实现与测试](notes/design.md)
+**[下载上游 V2 Windows x64 运行包（不含新版）](https://github.com/wrq123456789/Meet-SCUT/releases/download/v2.0.0/MeetSCUT2.zip)** · [观看演示](https://github.com/wrq123456789/Meet-SCUT/raw/refs/heads/main/Results/Demo.mp4) · [英文报告](Report.docx) · [实现与测试](notes/design.md)
 
 ![小华与五山、大学城、广州国际三校区的导览界面](Results/01-Meet-SCUT.png)
 
-> 直接体验请下载上方的 **MeetSCUT2.zip**。GitHub 的 **Code → Download ZIP** 只含源码和部分资源。通过 Git 克隆的开发者可按下方说明补齐运行环境。
+> 上方运行包、报告、截图和录屏属于上游 V2。增强版需要在本目录启动。新克隆请按“从源码运行”补齐模型和依赖。
 
 ## 快速启动
 
@@ -25,8 +43,8 @@
 
 ## 离线能力和注意事项
 
-- 使用 BGE 中文语义检索和 Qwen3-0.6B 本地生成，模型随包提供。本版不连接付费接口。资料覆盖 20 个学校公开页面，包含 50 条可溯源讲解和 4 条常用对话。导览手册与校区按钮直接播放标准内容。自由提问可生成简短回答，数字、关键事实或格式未通过检查会回到原文。模型仍可能理解错误，不提供实时校务信息。预约、交通与招生政策请核对最新公告。
-- 语音识别、讲解、检索、生成、表情和口型均可离线使用。三个校区的照片由浏览器直接请求华工网站，点击来源也会联网。断网时显示校区示意插画。校区代表照片供导览参考，不对应每一处讲解的现场。
+- 使用 BGE 中文语义检索和 Qwen3-0.6B 本地生成。知识库有 53 条带出处的讲解和 4 条常用对话。语音中的常见明确问题优先播放缓存，开放式提问仍可生成简短回答。事实校验不保证全部正确。预约、交通与招生请核对最新公告。
+- 语音、问答、人物、交互地图、挑战和六处三维示意全景支持本地运行。15 张学校公开照片优先使用本地缓存，未缓存时从官网读取。点击来源会联网。地图为示意，不能作为实地导航。
 - 录音仅提交本机服务。语音交互通过静音断句和回声抑制判断何时插话。嘈杂房间或大音量外放可能误触，建议佩戴耳机或使用单次提问。浏览器保留当前对话，可自行导出；服务在内存中缓存近期答句和声音，关闭服务后释放。
 - 人物由专门训练的神经网络生成。正常运行时在 WebGL2 中逐帧计算，画面为 512×512。若 WebGL2 或浮点纹理不可用，自动使用第一版的动作图集。系统未使用真人视频或真人克隆声纹。表情范围有限，遮挡、口齿和语调偶尔不自然。
 - 若首次启动出现 MSVCP140 系列动态库缺失，请安装微软 Visual C++ 2015–2022 x64 运行库。语音模块首次加载需要几秒钟。若语音不可用，检查浏览器录音权限和系统输入设备；若模型未加载，检查 brain、runtime、voice、web 是否已完整解压。请不要把两个版本的文件混在同一目录。
@@ -37,6 +55,9 @@
 
 ```powershell
 python tools/restore.py "$HOME/Downloads/MeetSCUT2.zip"
+.\runtime\python.exe -B -X utf8 tools/narrate.py
+# 可选，在联网时为本地演示缓存学校公开照片
+python tools/cache_views.py
 .\Start.bat
 ```
 
@@ -59,6 +80,8 @@ python tools/restore.py "$HOME/Downloads/MeetSCUT2.zip"
 ```powershell
 python tests/browser.py http://127.0.0.1:17424/ tests/ask.wav
 python tests/mic_turns.py http://127.0.0.1:17424/
+python tests/explore.py http://127.0.0.1:17424/
+python tests/routing_matrix.py
 ```
 
 维护知识库时同时核查 data/scut.json、data/phrases.json、data/second_visit.json、guide.py 及 brain.py。重启后会建立新的检索索引。运行 `runtime\python.exe -B tools\narrate.py` 可以重建变化后的音频。

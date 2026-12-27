@@ -1,0 +1,24 @@
+AISHELL-3 · test · recorded speech, not model-synthesized
+https://huggingface.co/datasets/shenyunhang/AISHELL-3/tree/e1af0fa23933585f1844b3c07b71006f86589bab/test
+Source layout: wav/<first seven characters of file name>/<file name>
+Reference: content.txt, retaining the characters and omitting pinyin.
+File, edit distance (characters), local recognition time (ms)
+SSB06930109.wav 0 103.5
+SSB07110359.wav 1 74.2
+SSB07160045.wav 0 63.4
+SSB07170045.wav 0 68.7
+SSB07360279.wav 0 81.8
+SSB07490234.wav 0 68.7
+SSB08090075.wav 0 75.2
+SSB07020014.wav 0 59.9
+SSB08220065.wav 1 149.9
+SSB11100062.wav 0 85.4
+SSB12150240.wav 0 81.5
+SSB17280238.wav 0 111.5
+SSB09930069.wav 0 64.5
+SSB09970312.wav 0 88.5
+SSB10000009.wav 0 113.3
+SSB10010289.wav 0 56.9
+SSB11350169.wav 1 66.0
+SSB11760151.wav 0 63.7
+{"clips": 18, "exact": 15, "characters": 185, "edits": 3, "cer": 0.0162, "asr_median_ms": 74.7}

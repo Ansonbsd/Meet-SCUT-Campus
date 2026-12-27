@@ -20,7 +20,7 @@ svg{width:19px;height:19px;flex-shrink:0;stroke:currentColor;stroke-width:1.8;fi
 main{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(448px,1fr);gap:22px;height:clamp(620px,84vh,990px)}
 .video,.panel{border-radius:26px;overflow:hidden;box-shadow:0 8px 38px #22407b0a}
 .video{position:relative;isolation:isolate;color:white;background:#3b524a url(xiaohua.png) center 30% / cover no-repeat}
-canvas,.shade,#ended{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+#face,.shade,#ended{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .shade{background:linear-gradient(180deg,#13251f63,transparent 18%,transparent 53%,#0a142380 85%,#0a15269e);pointer-events:none}
 .bar{position:absolute;top:23px;left:25px;right:25px;gap:10px;text-shadow:0 1px 5px #24304849}
 .bar b{font-size:18px}
@@ -96,7 +96,7 @@ dialog img{width:100%;border-radius:12px}
 select{border-radius:7px;border:1px solid #c6d7ed;background:white;padding:4px}
 #toast{position:fixed;bottom:10vh;left:50%;transform:translateX(-50%);z-index:10;background:#101e36ec;color:white;font-size:14px;border-radius:16px;padding:12px 20px;width:max-content;max-width:90%}
 .video.large{position:fixed;z-index:3;inset:0;border-radius:0;background:#112033}
-.large canvas{object-fit:contain}
+.large #face{object-fit:contain}
 @media(max-height:780px) and (min-width:901px){
 main{height:calc(100dvh - 106px);min-height:560px}header{height:66px}.panel{padding:18px 22px}#places{margin:10px 0 14px}.head{padding:12px 0 7px}#ideas{margin:8px 0 12px}.bubble{font-size:14px}.place{height:91px}
 }
@@ -121,10 +121,10 @@ main{display:flex;flex-direction:column;gap:12px;height:auto}.video,.panel{borde
 @media(max-width:900px){#history{container-type:normal}}
 #campus{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #scene{font-size:14px;border-radius:24px;padding:8px 14px;background:#091b3b70;backdrop-filter:blur(10px);color:white;border:1px solid #ffffff52}
-.show-scene canvas{inset:auto 4% 27% auto;width:27%;height:auto;border-radius:20px;border:2px solid #ffffffca;box-shadow:0 6px 28px #05153642;z-index:1}
-.show-scene.large canvas{max-width:320px}
+.show-scene #face{inset:auto 4% 27% auto;width:27%;height:auto;border-radius:20px;border:2px solid #ffffffca;box-shadow:0 6px 28px #05153642;z-index:1}
+.show-scene.large #face{max-width:320px}
 .show-scene .shade{background:linear-gradient(#0008,transparent 25%,transparent 52%,#09162ccc)}
-@media(max-width:490px){.bar small{display:none}#scene{font-size:12px;padding:6px 10px}.show-scene canvas{bottom:34%}}
+@media(max-width:490px){.bar small{display:none}#scene{font-size:12px;padding:6px 10px}.show-scene #face{bottom:34%}}
 
 .place,.place:nth-child(2),.place:nth-child(3){background-image:url(campus.svg);background-size:300% 100%;background-position:left center}
 .place:nth-child(2){background-position:center}

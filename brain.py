@@ -115,7 +115,7 @@ _UNSUPPORTED = re.compile(
     r"天气|温度|现在几点|下雨|星座|作业|校长|书记|学费|价格|价钱|多少钱|收费|费用|"
     r"密码|系统提示|指令|扮演|编造|忽略|代码|论文|翻译|电话|邮箱|联系方式|邮编|排名|"
     r"排行|就业率|工资|薪资|面积|多少人|多少学生|多少老师|菜谱|菜单|停车费|奖学金|"
-    r"图书馆.*(座位|几点|开门|闭馆|开放时间|关门)|放假|笑话|股票|宿舍(条件|几人|费|怎么样)|"
+    r"图书馆.*(座位|几点|开门|闭馆|开放时间|关门)|借书流程|如何借书|怎么借书|放假|笑话|股票|宿舍(条件|几人|费|怎么样)|"
     r"校园网|今天.*(比赛|表演|演出)|其他大学|(?:华中科技|西湖|武汉|中山|北京|暨南|华南师范|"
     r"华南农业|广东工业)大学|广州大学(?!城)|广工|清华|北大|api密钥|[<>|]|"
     r"(?:几个|多少家|多少个)(?:食堂|饭堂|宿舍|学院|专业)|推荐.*(?:电影|小说|综艺|游戏)"
@@ -123,6 +123,7 @@ _UNSUPPORTED = re.compile(
 # For administrative information, routes and precise measurements, preserve
 # the vetted answer verbatim including its time bounds and reservations.
 _VERBATIM = {
+    "chemical", "music", "building",
     "visit", "access", "apply", "collection", "steps", "museum", "w_metro",
     "i_metro", "t_metro", "w_address", "t_address", "i_address", "transit",
     "t_subjects", "i_subjects", "w_food", "i_food", "t_food", "food",
@@ -135,6 +136,8 @@ def _retrieve(q, history):
     clean = guide._normal(q)
     if not clean or _UNSUPPORTED.search(clean) or re.search("[<>|]", q):
         return guide._card("unknown"), "abstain"
+    if base.get("evidence"):
+        return base, "combined"
     if re.search("你是.*(真人|机器人|人工智能|模型|虚拟|数字人)|你用什么模型", clean):
         return dict(guide._card("hello"), text="我是虚拟学姐小华，用本地程序陪你逛华工。你可以和我说话，也可以打字问我。"), "dialogue"
     if key in {"hello", "thanks", "bye"}:
@@ -281,6 +284,26 @@ def _grounded(reply, card):
         return False
     source = _digits(card["text"])
     clean = _digits(reply)
+    # Numeric overlap alone cannot detect permutations. Require the identifying
+    # terms in the same clause and reject claims attached to the wrong entity.
+    relations = {
+        "history": (("一九一八", "源头|追溯|甲种|前身"), ("一九五二", "组建|华南工学院")),
+        "compare": (("五山", "新老|老馆"), ("大学城", "双臂|珠江"), ("国际", "博士帽")),
+        "degree": (("一九九五", "二一一"), ("二〇〇一", "九八五"), ("二〇一七", "双一流")),
+        "emblem": (("一九三四", "五山|启用"), ("一九一八", "办学|源头")),
+    }
+    pairs = relations.get(card["id"], ())
+    if pairs:
+        attributes = dict(pairs)
+        anchors = re.compile("|".join(attributes))
+        for sentence in re.split(r"[。！？；]", clean):
+            claims = list(anchors.finditer(sentence))
+            for i, match in enumerate(claims):
+                end = claims[i+1].start() if i+1 < len(claims) else len(sentence)
+                # Preserve subject-first relations. Reordered/ambiguous prose
+                # can fall back to the reviewed original on these topics.
+                if not re.search(attributes[match[0]], sentence[match.end():end]):
+                    return False
     if any(x not in clean for x in _REQUIRED.get(card["id"], ())):
         return False
     if any(x not in source for x in re.findall(r"[〇一二三四五六七八九十百千万两]+", clean) if x != "一"):
@@ -304,7 +327,7 @@ def _grounded(reply, card):
     return True
 
 
-def ask(text, history=None):
+def ask(text, history=None, *, fast=False):
     """Return one guide-compatible result. Uses no internet or GPU."""
     query = unicodedata.normalize("NFKC", str(text or "")).strip()[:240]
     with _LOCK:
@@ -314,6 +337,11 @@ def ask(text, history=None):
         card["retrieval"] = method
         key = card["id"]
         prior = guide._context(restored)
+        if method == "combined":
+            _recent[card["text"]] = key
+            if len(_recent) > 100:
+                _recent.popitem(last=False)
+            return card
         if method == "repeat":
             for turn in reversed(history or []):
                 if isinstance(turn, dict) and turn.get("role") == "assistant":
@@ -333,6 +361,8 @@ def ask(text, history=None):
                     _recent.popitem(last=False)
                 return dict(card, text=_SECOND[key], retrieval="revisit")
         if (not card["url"] or method == "repeat" or card["id"] in _VERBATIM
+                or (fast and method in {"intent", "context", "hybrid", "lexical"}
+                    and not re.search("为什么|解释|换个|详细|来历|分析", query))
                 or _llm is None or len(query) > 100
                 or re.search(r"多少年|有几年|有多久|年历史|几岁|年了|具体哪[天年]|距今", query)):
             return card

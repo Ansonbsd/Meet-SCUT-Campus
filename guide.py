@@ -45,7 +45,7 @@ _ALIASES = {
     "国际校区": "国际", "国际校": "国际", "新工科校区": "国际", "国际学院校区": "国际",
     "国际小区": "国际", "国际校园": "国际", "国际区": "国际", "广州国际": "国际",
     "华南理工大学": "华工", "华南理工": "华工", "华公": "华工", "华功": "华工",
-    "华宫": "华工", "花工": "华工", "花公": "华工", "化工": "华工", "华南礼工大学": "华工",
+    "华宫": "华工", "花工": "华工", "花公": "华工", "华南礼工大学": "华工",
     "southchinauniversityoftechnology": "华工", "scut": "华工",
     "五山校区": "五山", "五山校园": "五山", "五山小区": "五山", "武山": "五山",
     "巫山": "五山", "吴山": "五山", "武珊": "五山", "五杉": "五山", "北校区": "五山",
@@ -69,12 +69,16 @@ def _normal(value):
     value = unicodedata.normalize("NFKC", str(value or "")).lower()
     clean = re.sub(r"[^a-z0-9一-龥]", "", value)
     clean = _REPLACE.sub(lambda m: _ALIASES[m[0]], clean)
+    if clean in {"介绍一下化工", "介绍化工", "化工的校训", "化工什么时候建校"}:
+        clean = clean.replace("化工", "华工")
     return re.sub(r"(五山|大学城|国际)校区", r"\1", clean)
 
 
 # High-precision triggers are separate from the factual cards. The same route can
 # serve both a first-person request ("想吃点东西") and a terse caption ("食堂").
 _TOPICS = {
+    "chemical": "化学工程|化工专业|学化工|化学与化工|化工学院|化工原理|化工系|^化工$",
+    "music": "音乐厅",
     "access": "游客可以去|图书馆能进|图书馆可以进|参观学生宿舍|游客能进|游客可以进|能进馆|游客能去|可以进图书馆|开放区域|能进图书馆|能进宿舍|哪些地方能进|参观范围|开放范围",
     "visit": "华园出行通|预约|门票|入校|进校|进学校|进华工|进入华工|可以进|外校学生|游客|校外人员|入园|外来人员|开放时间|社会公众|公众参观|校外人|家长参观|能参观|可以参观|参观华工|开放日|参观学校|校园参观|参观校园|想去参观|参观要|参观得|对外开放",
     "apply": "报考|招生|录取|分数线|最低分|投档|多少分|几分能上|能考上|能上华工|高考|志愿|分数要求|可以考上|入学条件|本科招|报名条件|招生办",
@@ -105,7 +109,7 @@ _TOPICS = {
     "subjects": "擅长什么领域|专业|学科|院系|学院|学什么|计算机|设计学院|法学|软件工程|人工智能|major|subjects|交叉学科",
     "life": "生活|课外活动|课余|课后|学生日常|校园文化|校园活动|闲暇|课外|学生体验|业余|课余活动|活动|校园氛围|学生生活|life",
     "metro": "几号线|坐车|搭车|乘车|地铁|公交|交通|坐几路|怎么去|怎样去|如何去|怎么来|怎么走|怎么到|如何到|怎样到|如何前往|怎么前往|怎么过去|乘坐|前往路线|出行|metro|subway",
-    "address": "地址|几号路|哪个区|什么区|几号|位置|在哪|坐落|位于|什么地方|哪个城市|哪里|address|where",
+    "address": "地址|几号路|多少号路|哪个区|什么区|几号|位置|在哪|坐落|位于|什么地方|哪个城市|哪里|address|where",
     "route": "校园故事|导览|地标|第一次|一日游|半日游|游览路线|逛一逛|路线|怎么逛|怎么游|游玩|推荐|好玩|打卡|拍照|景点|必去|值得看|风景|好看|逛逛|逛校园|看校园|校园游|校园风光|景色|美景|逛华工|旅游|一日|半天|带我逛|tour",
     "campuses": "三大校区|几个校区|多少校区|哪几个|个校区|哪些校区|几个校园|三校区|各校区|校区分布|校区有几个|校区有哪些|校区介绍|校区分别|校区在哪|多少个校园|几个地方|一校三区|三个园区|campus",
 }
@@ -141,6 +145,31 @@ def _specific(topic, scene):
         if key in _DATA:
             return key
     return {"metro": "transit", "address": "campuses", "library": "compare"}.get(topic, topic)
+
+
+def _campuses(query):
+    return list(dict.fromkeys(_CAMPUS[m[0]] for m in re.finditer("五山|大学城|国际", query)))
+
+
+def _journey(query):
+    """Select supported per-campus facts without mapping every comparison to libraries."""
+    sites = _campuses(query)
+    if not sites and re.search("三(个|大)?校区|各校区", query):
+        sites = list(_CAMPUS.values())
+    transit = re.search("地铁|公交|交通|乘车|坐车|搭车|乘坐", query)
+    if transit and len(sites) > 1 and re.search("从.+到|(?:五山|大学城|国际)(?:到|去|前往)", query):
+        sites = sites[-1:]
+    keys = []
+    if transit:
+        keys.extend(_specific("metro", s) for s in sites)
+    if _MATCHERS["food"].search(query) and (len(sites) > 1 or transit or "游客" in query):
+        keys.extend(_specific("food", s) for s in sites)
+    if keys and (_MATCHERS["access"].search(query) or
+                 ("图书馆" in query and _MATCHERS["visit"].search(query))):
+        keys.insert(0, "access")
+    elif keys and "预约" in query:
+        keys.insert(0, "visit")
+    return keys
 
 
 def _resolve(query, history):
@@ -184,7 +213,7 @@ def _resolve(query, history):
         r"天气|明天.*(雨|温度)|星座|作业|校长|书记|学费|价格|价钱|多少钱|费用|医学建议|"
         r"密码|系统提示|写代码|论文|翻译|电话|邮箱|联系方式|邮编|排名|排行|就业率|面积|"
         r"多少人|多少学生|食谱|菜谱|菜单|疫情|停车费|写诗|高铁票|奖学金|分布图|地图下载|"
-        r"图书馆.*(座位|几点|开门|闭馆|开放时间|关门)|放假|笑话|股票|宿舍条件|宿舍几人|"
+        r"图书馆.*(座位|几点|开门|闭馆|开放时间|关门)|借书流程|如何借书|怎么借书|放假|笑话|股票|宿舍条件|宿舍几人|"
         r"宿舍费|校园网|宿舍怎么样|推荐.*(一本书|电影|游戏)|(?:今天|明天).*(比赛|表演|演出)|"
         r"(?:怎么去|怎么到|怎么走到)(?:北京|上海|深圳|成都|杭州|西安|武汉)|"
         r"(?:华中科技|西湖|广州(?!大学城)|武汉|中山|北京|暨南|华南师范|华南农业|广东工业)大学|广工|清华|北大",
@@ -195,6 +224,16 @@ def _resolve(query, history):
         return "steps"
     if "apply" in hits:
         return "apply"
+    if re.search("十二号楼|12号楼", query) and not re.search("百步梯|怎么走|通往|^去十二号楼$", query):
+        return "building"
+    if "chemical" in hits:
+        return "chemical"
+    if "metro" in hits and re.search("地铁|公交|交通|乘车|坐车|搭车|乘坐", query) and not ({"visit","access"} & hits):
+        return _specific("metro", scene)
+    if "library" in hits and "metro" in hits and scene in _PREFIX:
+        return _specific("metro", scene)
+    if "food" in hits and ("compare" in hits or "campuses" in hits):
+        return _specific("food", scene)
     if "access" in hits or ("visit" in hits and re.search(r"图书馆|宿舍|指定餐厅", query)):
         return "access"
     if "visit" in hits and "museum" not in hits:
@@ -206,7 +245,7 @@ def _resolve(query, history):
     # Identify landmarks and named topics before generic words like "在哪".
     for name in ("collection", "stone", "stairs", "statue", "museum", "emblem", "motto",
                  "spirit", "song", "anniversary", "rename", "degree", "help", "clubs",
-                 "college", "gym"):
+                 "college", "gym", "music"):
         if name in hits:
             return name
     if "robot" in hits:
@@ -339,5 +378,15 @@ def search(text, history=None, limit=3):
 
 def answer(text, history=None):
     """Resolve a single spoken or typed utterance with optional chat history."""
-    return search(text, history, 1)[0]
+    card = search(text, history, 1)[0]
+    if card["id"] in {"access", "visit", "food", "w_food", "t_food", "i_food",
+                      "transit", "w_metro", "t_metro", "i_metro"}:
+        keys = _journey(_normal(text))
+        if len(keys) > 1:
+            parts = [_card(k) for k in keys]
+            card = parts[0].copy()
+            card.update(text="".join(p["text"] for p in parts), evidence=keys,
+                        sources=[dict(title=p["title"], url=p["url"]) for p in parts],
+                        retrieval="combined")
+    return card
 

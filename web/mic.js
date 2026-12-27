@@ -88,9 +88,11 @@ function micBlock(x){
 // Supplement device AEC with a normalized correlation test against a short
 // window of the actual outgoing waveform. Use 4 kHz only for matching. ASR
 // and partial transcripts always keep the full 16 kHz microphone signal.
-function playbackEcho(block){
- if(!player?.buffer||!sound||!Number.isFinite(started))return false
- const ratio=player.playbackRate.value,buffer=player.buffer
+function playbackEcho(block,tail){
+ if(!sound||!Number.isFinite(started))return false
+ const refPlayer=player||tail?.source
+ if(!refPlayer?.buffer)return false
+ const ratio=refPlayer.playbackRate.value,buffer=refPlayer.buffer
  let ref=capture.reference
  if(!ref||ref.buffer!==buffer||ref.ratio!==ratio){
   const pcm=buffer.getChannelData(0),stride=buffer.sampleRate*ratio/16000
@@ -111,7 +113,8 @@ function playbackEcho(block){
   ref=capture.reference={samples,fine,ratio,buffer}
  }
  const y=ref.samples,now=Math.trunc((ac.currentTime-started)*4000)
- const first=Math.max(0,now-1520),last=Math.min(y.length-80,now+80)
+ const end=player?y.length:Math.floor((tail.stop-started)*4000)
+ const first=Math.max(0,now-1520),last=Math.min(end-80,y.length-80,now+80)
  if(last<first)return false
  const x=new Float32Array(80)
  let energy=0,a=0
@@ -153,6 +156,7 @@ function playbackEcho(block){
 
 async function hear(turn,final){
  if(final){
+  measure.start(turn)
   turn.replied=true
   capture.preview?.abort()
   if(!continuous)closeMic()
@@ -184,7 +188,8 @@ async function hear(turn,final){
  capture.failures=failed?capture.failures+1:0
  if(text){
   micHint(stream?'可以随时插话':'')
-  ask(text)
+  measure.heard(text)
+  ask(text,undefined,false,true)
   return
  }
  if(capture.failures>=3){
@@ -192,7 +197,11 @@ async function hear(turn,final){
   return
  }
  toast(failed?'识别服务暂时不可用，请重试或输入文字':'没听清，请再说一次')
- status('在线');micHint();resumeMic()
+ measure.ongoing=null
+ status('在线');micHint()
+ if(turn.roaming&&roam?.active)roam.resume()
+ else if(turn.walking&&walk)goToStop(walk.index,true)
+ else resumeMic()
 }
 
 function micFrame(input){
@@ -206,8 +215,15 @@ function micFrame(input){
  const speaking=!!player&&sound
  const threshold=Math.max(speaking ? .014 : .0065,capture.floor*(speaking?4:2.7))
  const signal=rms>threshold&&delta/energy>.0004&&delta/energy<2.6
- const echo=speaking&&signal&&playbackEcho(block)
+ // The loudspeaker tail can outlive player.stop() by a few frames. Keep
+ // comparing against actually played samples during the first part of barge-in.
+ if(turn.tail&&ac.currentTime-turn.tail.stop>.38)turn.tail=null
+ const echo=(speaking||turn.tail)&&signal&&playbackEcho(block,turn.tail)
  const voice=signal&&!echo
+ if(voice){
+  turn.lastVoice=performance.now()
+  if(!turn.active&&!turn.spans.includes(1))turn.firstVoice=turn.lastVoice
+ }
  capture.meter=Math.max(Math.min(1,rms*8)**.65,capture.meter*.82)
  if($('level'))$('level').style.width=Math.round(capture.meter*100)+'%'
  if(!turn.active&&!speaking&&!signal)capture.floor=.97*capture.floor+.03*Math.min(rms,.012)
@@ -225,24 +241,37 @@ function micFrame(input){
    return
   }
   capture.idle=0;turn.active=true
-  if(player||auto||stage!=='聆听中'){tour(false);cancel();status('聆听中')}
+  if(player||auto||roam?.running||stage!=='聆听中'){
+   if(roam?.active)turn.roaming=roam.hold()
+   turn.walking=auto
+   if(player){
+    turn.cut=Math.round(performance.now()-turn.firstVoice)
+    turn.tail={source:player,stop:ac.currentTime}
+   }
+   holdTrip();cancel();status('聆听中')
+  }
   motion(1);micHint('正在听…')
  }else if(voice)turn.voiced++
  turn.quiet=voice?0:turn.quiet+1
- if(turn.quiet>=25||turn.frames.length>=1250){
+ const endpoint=turn.draft&&/^(带我去)?(五山|大学城|广州国际|国际)校区$|^(继续|下一站|暂停|再见)$/.test(turn.draft)?18:25
+ if(turn.quiet>=endpoint||turn.frames.length>=1250){
   if(turn.voiced<8){resumeMicIfNoise();return}
   // Leave a brief trailing pause in the final clip for decoding.
   if(turn.quiet>9)turn.frames.splice(turn.frames.length-turn.quiet+9)
   hear(turn,true)
- }else if(!capture.preview&&turn.frames.length>=34&&turn.frames.length-turn.lastPreview>=25&&turn.quiet<9){
+ }else if(!capture.preview&&turn.frames.length>=34&&turn.frames.length-turn.lastPreview>=Math.max(25,Math.ceil(turn.frames.length/6))&&turn.quiet<9){
   turn.lastPreview=turn.frames.length
   hear(turn,false)
  }
 }
 function resumeMicIfNoise(){
  capture.preview?.abort();capture.preview=null
+ const restart=capture.turn?.walking
+ const walking3D=capture.turn?.roaming
  capture.turn=newTurn()
  micHint('正在听，请说话')
+ if(walking3D&&roam?.active)roam.resume()
+ else if(restart&&walk)goToStop(walk.index,true)
 }
 
 async function listen(id){
@@ -250,9 +279,14 @@ async function listen(id){
  const high=capture.filter=ctx.createBiquadFilter()
  high.type='highpass';high.frequency.value=85;high.Q.value=.7
  src.connect(high)
- let node
+ let node,timer
  try{
-  await ctx.audioWorklet.addModule('/worklet.js')
+  // Some browsers leave addModule pending indefinitely even on loopback.
+  // A late module load cannot attach a second capture node.
+  await Promise.race([
+   ctx.audioWorklet.addModule('/worklet.js'),
+   new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('worklet timeout')),650)})
+  ])
   if(id!==conversation)return
   node=new AudioWorkletNode(ctx,'campus-mic',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1]})
   node.port.onmessage=e=>{if(id===conversation)micFrame(e.data)}
@@ -270,14 +304,15 @@ async function listen(id){
     if(n===slice.length){micFrame(slice.slice());n=0}
    }
   }
- }
+ }finally{clearTimeout(timer)}
  micNode=node
  high.connect(node);node.connect(ctx.destination)
 }
 
 async function microphone(){
  if(stream){closeMic();return}
- reset()
+ if(auto||roam?.active){unlock();$('ended').hidden=true}
+ else reset()
  const id=++conversation,stamp=serial
  $('mic').disabled=true
  try{
@@ -301,7 +336,8 @@ async function microphone(){
   label($('mic'),'mic',text)
   $('mic').classList.add('on');$('mic').title=text
   $('mic').setAttribute('aria-pressed','true')
-  status('聆听中');motion(1);micHint('正在听，请说话')
+  if(!player)status('聆听中')
+  motion(1);micHint(player?'可以随时插话':'正在听，请说话')
  }catch(e){
   if(id!==conversation)return
   closeMic()

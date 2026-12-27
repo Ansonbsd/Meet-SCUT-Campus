@@ -27,10 +27,10 @@ except ImportError:
 def state():
     return brain.state() if brain else dict(ready=False,semantic=False,model='',loading=False,error='No local model')
 
-def ask(q,history):
+def ask(q,history,fast=False):
     if brain:
         try:
-            return brain.ask(q,history)
+            return brain.ask(q,history,fast=fast)
         except Exception:
             traceback.print_exc()
     return dict(guide.answer(q,history),fallback=True)
@@ -43,6 +43,7 @@ def synthesize(text):
     path=audio_path(text)
     return path.read_bytes() if path.is_file() else speech.speak(text)
 
+@functools.lru_cache(maxsize=32)
 def voice(text):
     wav=synthesize(text)
     meta=json.dumps(articulation.analyze(wav,text),ensure_ascii=False,separators=(',',':')).encode()
@@ -77,12 +78,19 @@ class Handler(BaseHTTPRequestHandler):
         if not self.allowed(): return self.send(403,{})
         path=urllib.parse.urlsplit(self.path).path
         if path=="/api/start":
-            return self.send(200,dict(hello=CARDS["hello"],catalog=[{"id":i["id"],"q":i["question"],"scene":i["scene"]} for i in CARDS.values() if i["id"] not in ("unknown","thanks","bye","hello")],local=state()))
+            catalog = [{"id":i["id"], "q":i["question"], "scene":i["scene"]}
+                       for i in CARDS.values() if i["url"]]
+            return self.send(200,dict(hello=CARDS["hello"],catalog=catalog,local=state(),
+                                      photos=[p.stem for p in (WEB/"photos").glob("*.jpg")]))
         if path=="/api/state":return self.send(200,state())
         if path=="/": path="/index.html"
-        if re.fullmatch(r"/(index\.html|app\.js|mic\.js|worklet\.js|live\.js|actor\.bin|ui\.css|scenes\.json|xiaohua\.png|frames/[012]-\d{1,3}\.webp|[a-z]+\.svg)",path):
+        walk_asset = re.fullmatch(r"/walk/(?:[a-z]+\.js|walk\.css|(?:wushan|town|international)\.json|THREE-LICENSE\.txt|xiaohua\.glb|surfaces/clouds\.hdr|surfaces/[a-z_0-9]+\.jpg)",path)
+        if walk_asset or re.fullmatch(r"/(index\.html|(?:app|mic|worklet|live|explore|panorama|practice|dialogue)\.js|actor\.bin|(?:ui|explore)\.css|(?:scenes|landmarks)\.json|xiaohua\.png|frames/[012]-\d{1,3}\.webp|(?:panos|photos)/[a-z_]+\.jpg|[a-z]+\.svg)",path):
             file=WEB/path[1:]
-            if file.is_file():return self.send(200,file.read_bytes(),{".js":"text/javascript",".webp":"image/webp",".svg":"image/svg+xml"}.get(file.suffix,mimetypes.guess_type(str(file))[0]))
+            if file.is_file():
+                types={".js":"text/javascript",".webp":"image/webp",".svg":"image/svg+xml",".glb":"model/gltf-binary",".hdr":"image/vnd.radiance"}
+                mime=types.get(file.suffix) or mimetypes.guess_type(str(file))[0] or "application/octet-stream"
+                return self.send(200,file.read_bytes(),mime)
         return self.send(404,{})
     def do_POST(self):
         if not self.allowed():return self.send(403,{})
@@ -101,7 +109,7 @@ class Handler(BaseHTTPRequestHandler):
                 if data.get('id') in CARDS:return self.send(200,CARDS[data["id"]])
                 if not (0<len(text)<=240):return self.send(400,{})
                 history=[{"role":i["role"],"content":str(i["content"])[:240]} for i in data.get("history",[])[-10:] if isinstance(i,dict) and i.get("role") in ("user","assistant") and i.get("content")]
-                return self.send(200,ask(text,history))
+                return self.send(200,ask(text,history,fast=data.get("voice") is True))
             if 0<len(text)<=240:
                 if self.path=="/api/speak":
                     return self.send(200,synthesize(text),"audio/wav")
@@ -120,6 +128,7 @@ if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--port",type=int,default=0)
     p.add_argument("--no-browser",action="store_true")
+    p.add_argument("--walk",action="store_true",help="Open the 3D campus tour")
     args=p.parse_args()
     with ThreadingHTTPServer(("127.0.0.1",args.port),Handler) as http:
         url=f"http://127.0.0.1:{http.server_port}/"
@@ -129,6 +138,6 @@ if __name__=="__main__":
             speech.preload()
         threading.Thread(target=warmup,daemon=True).start()
         if brain:threading.Thread(target=brain.preload,daemon=True).start()
-        if not args.no_browser:webbrowser.open(url)
+        if not args.no_browser:webbrowser.open(url+("?walk=wushan" if args.walk else ""))
         try:http.serve_forever()
         except KeyboardInterrupt:pass

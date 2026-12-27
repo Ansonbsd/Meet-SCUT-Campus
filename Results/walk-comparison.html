@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>跟小华逛华工 · 两版实机对照</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f2;color:#143939;font-family:"Microsoft YaHei",system-ui,sans-serif}
+main{width:min(1500px,95%);margin:30px auto 5em}
+header,nav,.tools,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+small{font-size:12px;font-weight:700;letter-spacing:.12em;color:#467166}
+h1{font-size:clamp(22px,2.4vw,36px);margin:.2em 0 .35em}
+a,button{font:inherit;font-size:14px;border-radius:9px;padding:9px 15px;border:none;background:white;color:#163f38;cursor:pointer;text-decoration:none}
+a:hover,button:hover{background:#daf0e5}
+button[aria-pressed=true],a.primary{background:#155e54;color:white}
+nav{justify-content:flex-start}
+.tools{margin:20px 0}
+section{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+figure{margin:0;min-width:0;border-radius:16px;overflow:hidden;background:#fff}
+figure a{display:block;padding:0}
+img{display:block;width:100%;aspect-ratio:1.6}
+figcaption{padding:13px 18px;font-size:14px;font-weight:bold}
+p{font-size:15px;line-height:1.85;margin:1.25em 0}
+section.large{grid-template-columns:1fr}
+section.large figure:first-child{display:none}
+footer{border-top:1px solid #bdd1c8;padding-top:1.25em;color:#587670;font-size:13px}
+@media(max-width:900px){section{grid-template-columns:1fr}figure:last-child{grid-row:1}main{margin:15px auto}button,a{padding:8px 10px}nav{gap:5px}}
+</style></head>
+<body><main>
+<header><div><small>MEET SCUT　/　3D 校园</small><h1>跟小华逛华工</h1></div>
+<a class="primary" href="3D-Xiaohua.mp4">▶　看新版动作与讲解</a></header>
+<div class="tools"><nav aria-label="选择对照画面"></nav>
+<button id="mode" aria-pressed="false">只看新版</button></div>
+<section>
+<figure><figcaption>上一版</figcaption><a><img></a></figure>
+<figure><figcaption>新版</figcaption><a><img></a></figure>
+</section>
+<p id="note" aria-live="polite"></p>
+<footer>两版均为浏览器实机画面。姿势、眨眼时机和构图略有不同，点击图片可看原尺寸。
+<a href="3D-Twelve.png">另看五山十二号楼 ↗</a></footer>
+</main>
+<script>
+const scenes=[
+ ['Portrait','学姐近景','保留通话中的脸。对照额角的发缝、垂到肩前的发束、下巴和衣领间的阴影，以及针织背心的包边。'],
+ ['Wushan','五山广场','看小华讲解时的手指、手腕和站姿，也可以比较中山像两侧的树冠、花坛和一号楼窗格。'],
+ ['Guide','步行背影','观察后发的层次和摆臂。点上方视频看小华从正面讲解转身出发，以及 1× 步速下的脚步。'],
+ ['Stairs','百步梯','观察石阶前沿、接缝、扶手和两侧的树荫。台阶、坡度和植被位置均为示意。'],
+ ['Town','大学城图书馆','对照弧形立面的红砖层次、窗框、入口柱廊、草坪周边小径和树形。'],
+ ['International','国际校区图书馆','对照斜向遮阳板的厚度、窗格反光、入口雨棚和两侧的灌木色带。']
+]
+const nav=document.querySelector('nav'), toggle=document.querySelector('#mode')
+scenes.forEach(([file,title,description],i)=>{
+ const b=document.createElement('button')
+ b.textContent=title;nav.append(b)
+ b.onclick=()=>{
+  for(const item of nav.children)item.setAttribute('aria-pressed',String(item===b))
+  document.querySelectorAll('img').forEach((el,n)=>{
+   el.src=(n?'':'previous/')+'3D-'+file+'.png'
+   el.parentElement.href=el.src;el.alt=title+' · '+(n?'新版':'上一版')
+  })
+  document.querySelector('#note').textContent=description
+ }
+})
+nav.firstChild.click()
+toggle.onclick=()=>{
+ const large=document.querySelector('section').classList.toggle('large')
+ toggle.setAttribute('aria-pressed',String(large));toggle.textContent=large?'对照两版':'只看新版'
+}
+</script></body></html>
